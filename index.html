@@ -163,6 +163,7 @@
       gap: 0.75rem;
       padding: 0.6rem 0;
       border-bottom: 1px solid #f0f0f0;
+      flex-wrap: wrap;
     }
     .projects-list li:last-child { border-bottom: none; }
     .projects-list a {
@@ -187,6 +188,51 @@
       color: #555;
       flex-shrink: 0;
     }
+
+    /* Expandable quick-start */
+    .projects-list details {
+      width: 100%;
+      margin-top: 0.4rem;
+    }
+    .projects-list summary {
+      font-size: 0.78rem;
+      color: var(--accent);
+      cursor: pointer;
+      user-select: none;
+      font-weight: 500;
+    }
+    .projects-list summary:hover { text-decoration: underline; }
+    .projects-list .quickstart {
+      margin-top: 0.5rem;
+      padding: 0.6rem 0.8rem;
+      background: #f8f8f8;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+    .projects-list .quickstart code {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      background: #2d2d2d;
+      color: #e6e6e6;
+      padding: 0.6rem 0.8rem;
+      border-radius: 4px;
+      margin-top: 0.35rem;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    /* Credit line */
+    .credit {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+      font-style: italic;
+    }
+    .credit a { color: var(--muted); }
+    .credit a:hover { color: var(--text); }
 
     /* Footer */
     footer {
@@ -239,6 +285,7 @@
             <div class="icon">🦆</div>
             <h3>The Duck Song Game <span class="badge badge-game">Game</span></h3>
             <p>Help the duck collect grapes! A multi-level browser game with power-ups, helicopters, and doom suits.</p>
+            <p class="credit">Based on <em>The Duck Song</em> by <span>Bryant Oden</span>, animated by <span>Forrest Whaley</span></p>
           </a>
           <a class="page-card" href="/scenic-country.html">
             <div class="icon">🎨</div>
@@ -257,31 +304,90 @@
             <a href="https://github.com/amosdavis/uckSMP-hypervisor">uckSMP-hypervisor</a>
             <span class="lang">C</span>
             <span class="desc">Kernel module + userspace tools that turns multiple QEMU VMs into an SMP-like system</span>
+            <details>
+              <summary>Quick Start</summary>
+              <div class="quickstart">
+                Install from APT (Debian/Ubuntu):
+                <code>curl -fsSL https://amosdavis.github.io/uckSMP-hypervisor/gpg.key \
+  | sudo gpg --dearmor -o /usr/share/keyrings/ucksmp.gpg
+
+echo "deb [signed-by=/usr/share/keyrings/ucksmp.gpg] \
+  https://amosdavis.github.io/uckSMP-hypervisor stable main" \
+  | sudo tee /etc/apt/sources.list.d/ucksmp.list
+
+sudo apt update && sudo apt install ucksmp-dkms ucksmp-tools</code>
+                Or build from source:
+                <code>git clone https://github.com/amosdavis/uckSMP-hypervisor.git
+cd uckSMP-hypervisor && make
+sudo insmod uck.ko
+uckctl status</code>
+              </div>
+            </details>
           </li>
           <li>
             <a href="https://github.com/amosdavis/go-json-library">go-json-library</a>
             <span class="lang">Go</span>
             <span class="desc">JSON parsing and manipulation library for Go</span>
+            <details>
+              <summary>Quick Start</summary>
+              <div class="quickstart">
+                <code>go get github.com/amosdavis/go-json-library</code>
+              </div>
+            </details>
           </li>
           <li>
             <a href="https://github.com/amosdavis/public-mining-golang">public-mining-golang</a>
             <span class="lang">Go</span>
-            <span class="desc">Cryptocurrency mining tools in Go</span>
+            <span class="desc">Cryptocurrency mining pool in Go with MVC architecture</span>
+            <details>
+              <summary>Quick Start</summary>
+              <div class="quickstart">
+                Using Docker (recommended):
+                <code>git clone https://github.com/amosdavis/public-mining-golang.git
+cd public-mining-golang
+cp .env.example .env   # edit with your settings
+docker-compose up -d</code>
+                Manual install (requires Go 1.22+, MySQL 8.0+):
+                <code>go mod tidy && go build -o poolserver ./cmd/poolserver
+cp configs/config.json.example configs/config.json
+./poolserver</code>
+              </div>
+            </details>
           </li>
           <li>
             <a href="https://github.com/amosdavis/POOL">POOL</a>
-            <span class="lang">PHP</span>
-            <span class="desc">Mining pool software</span>
-          </li>
-          <li>
-            <a href="https://github.com/amosdavis/Orlando-Blurb">Orlando-Blurb</a>
-            <span class="lang">HTML</span>
-            <span class="desc">Orlando city blurb page</span>
+            <span class="lang">C</span>
+            <span class="desc">Secure transport protocol — kernel module with mandatory encryption &amp; mutual authentication</span>
+            <details>
+              <summary>Quick Start</summary>
+              <div class="quickstart">
+                Requires Linux 6.1+ kernel headers:
+                <code>git clone https://github.com/amosdavis/POOL.git
+cd POOL/linux
+make -C /lib/modules/$(uname -r)/build M=$(pwd) modules
+make tools
+sudo insmod pool.ko</code>
+                Start a listener and connect:
+                <code>poolctl listen 9253              # on server
+poolctl connect &lt;ip&gt; 9253       # on client
+poolctl send 0 "Hello, POOL"</code>
+              </div>
+            </details>
           </li>
           <li>
             <a href="https://github.com/amosdavis/gridspot_litecoin_mining">gridspot_litecoin_mining</a>
             <span class="lang">Shell</span>
             <span class="desc">Litecoin mining setup for Gridspot</span>
+            <details>
+              <summary>Quick Start</summary>
+              <div class="quickstart">
+                <code>git clone https://github.com/amosdavis/gridspot_litecoin_mining.git
+cd gridspot_litecoin_mining
+# Add your Gridspot API key to get_gridspot.py
+# Add your litecoind credentials to gridspot_configure.sh
+./gridspot_configure.sh</code>
+              </div>
+            </details>
           </li>
         </ul>
       </div>
