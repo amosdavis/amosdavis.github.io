@@ -149,6 +149,8 @@
       vertical-align: middle;
     }
     .badge-apt { background: #e8f5e9; color: #2e7d32; }
+    .badge-kernel { background: #ede7f6; color: #4527a0; }
+    .badge-lib { background: #e0f2f1; color: #00695c; }
     .badge-game { background: #fff3e0; color: #e65100; }
     .badge-art { background: #e3f2fd; color: #1565c0; }
 
@@ -276,10 +278,25 @@
       <h2>Pages &amp; Sites</h2>
       <div class="content">
         <div class="pages-grid">
+          <a class="page-card" href="https://github.com/amosdavis/POOL">
+            <div class="icon">🔒</div>
+            <h3>POOL <span class="badge badge-kernel">Kernel Module</span> <span class="badge badge-apt">APT Repo</span></h3>
+            <p>Protected Orchestrated Overlay Link — secure transport protocol kernel module with mandatory mutual authentication, ChaCha20-Poly1305 encryption, and ML-KEM-768 post-quantum key exchange. Cross-platform: Linux, Windows, macOS.</p>
+          </a>
           <a class="page-card" href="/uckSMP-hypervisor/">
             <div class="icon">⚙️</div>
-            <h3>UCK SMP Hypervisor <span class="badge badge-apt">APT Repo</span></h3>
+            <h3>UCK SMP Hypervisor <span class="badge badge-kernel">Kernel Module</span> <span class="badge badge-apt">APT Repo</span></h3>
             <p>Debian APT repository for the UCK SMP hypervisor kernel module &amp; userspace tools. Turns multiple Linux VMs into a single shared-CPU/memory system.</p>
+          </a>
+          <a class="page-card" href="https://github.com/amosdavis/addrchain">
+            <div class="icon">⛓️</div>
+            <h3>addrchain <span class="badge badge-kernel">Kernel Module</span></h3>
+            <p>Blockchain-based network address management — replaces DHCP with a decentralized, tamper-evident ledger. Ed25519 identity, IPv4/IPv6/POOL 256-bit addressing, ARP guard.</p>
+          </a>
+          <a class="page-card" href="https://github.com/amosdavis/pool-go">
+            <div class="icon">📦</div>
+            <h3>pool-go <span class="badge badge-lib">Go Library</span></h3>
+            <p>Go client library for the POOL protocol — provides <code>net.Conn</code>/<code>net.Listener</code> API, multi-channel I/O, and session telemetry over <code>/dev/pool</code>.</p>
           </a>
           <a class="page-card" href="/duck-song/">
             <div class="icon">🦆</div>
@@ -301,9 +318,31 @@
       <div class="content">
         <ul class="projects-list">
           <li>
+            <a href="https://github.com/amosdavis/POOL">POOL</a>
+            <span class="lang">C</span>
+            <span class="desc">Secure transport protocol — Linux kernel module, Windows service, macOS daemon. ChaCha20-Poly1305, X25519, ML-KEM-768 PQC, TCP↔POOL bridge, LD_PRELOAD shim, encrypted vault, relay network.</span>
+            <details>
+              <summary>Quick Start</summary>
+              <div class="quickstart">
+                Install from APT (Debian/Ubuntu):
+                <code>sudo apt update && sudo apt install pool-dkms pool-tools</code>
+                Or build from source (Linux 6.1+ kernel headers required):
+                <code>git clone https://github.com/amosdavis/POOL.git
+cd POOL/linux
+make -C /lib/modules/$(uname -r)/build M=$(pwd) modules
+make tools
+sudo insmod pool.ko</code>
+                Start a listener and connect:
+                <code>poolctl listen 9253              # on server
+poolctl connect &lt;ip&gt; 9253       # on client
+poolctl send 0 "Hello, POOL"</code>
+              </div>
+            </details>
+          </li>
+          <li>
             <a href="https://github.com/amosdavis/uckSMP-hypervisor">uckSMP-hypervisor</a>
             <span class="lang">C</span>
-            <span class="desc">Kernel module + userspace tools that turns multiple QEMU VMs into an SMP-like system</span>
+            <span class="desc">SMP hypervisor kernel module — transparent fork distribution, distributed shared memory, process migration, remote execution across QEMU VMs</span>
             <details>
               <summary>Quick Start</summary>
               <div class="quickstart">
@@ -325,9 +364,47 @@ uckctl status</code>
             </details>
           </li>
           <li>
+            <a href="https://github.com/amosdavis/pool-go">pool-go</a>
+            <span class="lang">Go</span>
+            <span class="desc">Go client library for POOL — net.Conn/net.Listener API, ioctl wrapper for /dev/pool, multi-channel I/O, session telemetry</span>
+            <details>
+              <summary>Quick Start</summary>
+              <div class="quickstart">
+                Requires pool.ko loaded and /dev/pool accessible:
+                <code>go get github.com/amosdavis/pool-go</code>
+                Echo server example:
+                <code>ln, _ := pool.Listen("pool", ":9253")
+conn, _ := ln.Accept()
+io.Copy(conn, conn) // echo back</code>
+                Client example:
+                <code>conn, _ := pool.Dial("pool", "10.0.0.1:9253")
+conn.Write([]byte("hello POOL"))
+n, _ := conn.Read(buf)</code>
+              </div>
+            </details>
+          </li>
+          <li>
+            <a href="https://github.com/amosdavis/addrchain">addrchain</a>
+            <span class="lang">C</span>
+            <span class="desc">Blockchain-based network addressing — replaces DHCP with decentralized ledger. Ed25519 identity, IPv4/IPv6/POOL 256-bit addresses, ARP guard, VPN transport</span>
+            <details>
+              <summary>Quick Start</summary>
+              <div class="quickstart">
+                Build kernel module + daemon (Linux 5.15+):
+                <code>git clone https://github.com/amosdavis/addrchain.git
+cd addrchain && make
+sudo insmod addrchain.ko</code>
+                Claim an address:
+                <code>addrctl claim 192.168.1.100
+addrctl claim fe80::1
+addrctl status</code>
+              </div>
+            </details>
+          </li>
+          <li>
             <a href="https://github.com/amosdavis/go-json-library">go-json-library</a>
             <span class="lang">Go</span>
-            <span class="desc">JSON parsing and manipulation library for Go</span>
+            <span class="desc">Native Go JSON parser library based on RFC 8259</span>
             <details>
               <summary>Quick Start</summary>
               <div class="quickstart">
@@ -338,7 +415,7 @@ uckctl status</code>
           <li>
             <a href="https://github.com/amosdavis/public-mining-golang">public-mining-golang</a>
             <span class="lang">Go</span>
-            <span class="desc">Cryptocurrency mining pool in Go with MVC architecture</span>
+            <span class="desc">Cryptocurrency mining pool in Go with MVC architecture — Scrypt/SHA256 support</span>
             <details>
               <summary>Quick Start</summary>
               <div class="quickstart">
@@ -355,29 +432,9 @@ cp configs/config.json.example configs/config.json
             </details>
           </li>
           <li>
-            <a href="https://github.com/amosdavis/POOL">POOL</a>
-            <span class="lang">C</span>
-            <span class="desc">Secure transport protocol — kernel module with mandatory encryption &amp; mutual authentication</span>
-            <details>
-              <summary>Quick Start</summary>
-              <div class="quickstart">
-                Requires Linux 6.1+ kernel headers:
-                <code>git clone https://github.com/amosdavis/POOL.git
-cd POOL/linux
-make -C /lib/modules/$(uname -r)/build M=$(pwd) modules
-make tools
-sudo insmod pool.ko</code>
-                Start a listener and connect:
-                <code>poolctl listen 9253              # on server
-poolctl connect &lt;ip&gt; 9253       # on client
-poolctl send 0 "Hello, POOL"</code>
-              </div>
-            </details>
-          </li>
-          <li>
             <a href="https://github.com/amosdavis/gridspot_litecoin_mining">gridspot_litecoin_mining</a>
             <span class="lang">Shell</span>
-            <span class="desc">Litecoin mining setup for Gridspot</span>
+            <span class="desc">Litecoin mining setup for Gridspot computing instances</span>
             <details>
               <summary>Quick Start</summary>
               <div class="quickstart">
