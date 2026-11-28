@@ -1,10 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scenic Country - CSS Art</title>
+  <title>Scenic Country — Pure CSS Art | Amos Davis</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('amosdavis-theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
   <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #0a0e17;
+      --bg-elevated: #111827;
+      --surface-hover: #1a2336;
+      --surface-subtle: rgba(255, 255, 255, 0.03);
+      --border: #1e293b;
+      --border-strong: #334155;
+      --border-glow: rgba(56, 189, 248, 0.35);
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-faint: #64748b;
+      --accent: #38bdf8;
+      --accent-secondary: #f43f5e;
+      --nav-bg: rgba(10, 14, 23, 0.85);
+      --grid-color: rgba(56, 189, 248, 0.045);
+      --hero-glow-1: rgba(56, 189, 248, 0.14);
+      --shadow-card: 0 14px 36px -14px rgba(0, 0, 0, 0.7);
+      --mono: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', 'Menlo', 'Consolas', 'Liberation Mono', monospace;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --surface-hover: #f1f5f9;
+      --surface-subtle: rgba(15, 23, 42, 0.025);
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-glow: rgba(2, 132, 199, 0.3);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-faint: #64748b;
+      --accent: #0284c7;
+      --accent-secondary: #e11d48;
+      --nav-bg: rgba(248, 250, 252, 0.88);
+      --grid-color: rgba(15, 23, 42, 0.045);
+      --hero-glow-1: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 12px 30px -14px rgba(15, 23, 42, 0.16);
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -12,11 +64,218 @@
     }
 
     body {
+      font-family: var(--sans);
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, var(--hero-glow-1), transparent 60%),
+        radial-gradient(var(--grid-color) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 58px;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      padding: 0.5rem 0;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.35rem 0.65rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+      border-color: var(--border-glow);
+      background: var(--surface-hover);
+    }
+
+    .page-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .page-title-group h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-art {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.16rem 0.5rem;
+      border-radius: 5px;
+      background: rgba(244, 63, 94, 0.14);
+      color: #fb7185;
+      border: 1px solid rgba(244, 63, 94, 0.28);
+    }
+
+    [data-theme="light"] .badge-art {
+      color: #be123c;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.38rem 0.72rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-glow);
+      background: var(--surface-hover);
+    }
+
+    /* Showcase Layout */
+    main {
+      flex: 1;
+      padding: 2rem 0 3rem;
+    }
+
+    .showcase-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .control-label {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--text-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 0.25rem;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.35rem 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .ctrl-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    [data-theme="light"] .ctrl-btn.active {
+      background: rgba(2, 132, 199, 0.12);
+    }
+
+    /* Responsive Scene Frame */
+    .scene-frame {
       display: flex;
       justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      background: #1a1a2e;
+      width: 100%;
+    }
+
+    .scene-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      aspect-ratio: 800 / 500;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: #0f172a;
     }
 
     .scene {
@@ -24,8 +283,15 @@
       width: 800px;
       height: 500px;
       overflow: hidden;
-      border-radius: 10px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      transform-origin: top left;
+    }
+
+    /* Pause Toggle */
+    .scene.scene--paused,
+    .scene.scene--paused *,
+    .scene.scene--paused *::before,
+    .scene.scene--paused *::after {
+      animation-play-state: paused !important;
     }
 
     /* Sky */
@@ -40,6 +306,32 @@
         #E0F6FF 70%,
         #FFF5E6 100%
       );
+      transition: background 0.6s ease;
+    }
+
+    /* Stars overlay for night mode */
+    .sky::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 55px 42px, #ffffff, transparent),
+        radial-gradient(1px 1px at 130px 75px, #e2e8f0, transparent),
+        radial-gradient(2px 2px at 195px 30px, #fef08a, transparent),
+        radial-gradient(1px 1px at 270px 95px, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 340px 52px, #ffffff, transparent),
+        radial-gradient(1px 1px at 420px 26px, #e2e8f0, transparent),
+        radial-gradient(2px 2px at 495px 80px, #ffffff, transparent),
+        radial-gradient(1px 1px at 560px 44px, #fef08a, transparent),
+        radial-gradient(1.5px 1.5px at 640px 110px, #ffffff, transparent),
+        radial-gradient(1px 1px at 720px 35px, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 760px 88px, #e2e8f0, transparent),
+        radial-gradient(1px 1px at 88px 130px, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 310px 140px, #ffffff, transparent),
+        radial-gradient(1px 1px at 615px 62px, #ffffff, transparent);
     }
 
     /* Sun */
@@ -55,6 +347,7 @@
         0 0 60px #FFD700,
         0 0 100px rgba(255,215,0,0.5);
       animation: pulse 4s ease-in-out infinite;
+      transition: top 0.6s ease, right 0.6s ease, background 0.6s ease, box-shadow 0.6s ease;
     }
 
     @keyframes pulse {
@@ -71,6 +364,7 @@
       height: 50px;
       background: #FFD700;
       border-radius: 50%;
+      transition: background 0.6s ease, box-shadow 0.6s ease;
     }
 
     /* Clouds */
@@ -79,6 +373,7 @@
       background: white;
       border-radius: 50%;
       animation: float 20s ease-in-out infinite;
+      transition: background 0.6s ease, opacity 0.6s ease;
     }
 
     .cloud::before, .cloud::after {
@@ -86,6 +381,7 @@
       position: absolute;
       background: white;
       border-radius: 50%;
+      transition: background 0.6s ease;
     }
 
     .cloud-1 {
@@ -129,6 +425,7 @@
       bottom: 220px;
       width: 100%;
       height: 150px;
+      transition: filter 0.6s ease;
     }
 
     .mountain {
@@ -149,6 +446,7 @@
     .hill {
       position: absolute;
       border-radius: 50% 50% 0 0;
+      transition: filter 0.6s ease;
     }
 
     .hill-back {
@@ -203,6 +501,7 @@
       position: absolute;
       bottom: 180px;
       left: 500px;
+      transition: filter 0.6s ease;
     }
 
     .barn-body {
@@ -251,6 +550,7 @@
       height: 15px;
       background: #FFE4B5;
       border: 2px solid #8B4513;
+      transition: background 0.6s ease, box-shadow 0.6s ease;
     }
 
     .silo {
@@ -266,6 +566,7 @@
     /* Trees */
     .tree {
       position: absolute;
+      transition: filter 0.6s ease;
     }
 
     .tree-trunk {
@@ -306,6 +607,7 @@
       left: 40px;
       display: flex;
       gap: 45px;
+      transition: filter 0.6s ease;
     }
 
     .fence-post {
@@ -333,6 +635,7 @@
       position: absolute;
       bottom: 110px;
       left: 340px;
+      transition: filter 0.6s ease;
     }
 
     .windmill-tower {
@@ -394,6 +697,7 @@
       height: 200px;
       background: linear-gradient(to bottom, transparent 0%, rgba(210,105,30,0.4) 30%, rgba(210,105,30,0.6) 100%);
       clip-path: polygon(30% 0%, 70% 0%, 90% 100%, 10% 100%);
+      transition: filter 0.6s ease;
     }
 
     /* Flowers */
@@ -403,6 +707,7 @@
       height: 8px;
       border-radius: 50%;
       animation: sway 3s ease-in-out infinite;
+      transition: filter 0.6s ease;
     }
 
     @keyframes sway {
@@ -434,6 +739,7 @@
       width: 20px;
       height: 8px;
       animation: fly 15s linear infinite;
+      transition: opacity 0.6s ease;
     }
 
     .bird::before, .bird::after {
@@ -471,6 +777,7 @@
       border-radius: 50% 50% 0 0;
       transform-origin: bottom center;
       animation: grass-sway 2s ease-in-out infinite;
+      transition: filter 0.6s ease;
     }
 
     @keyframes grass-sway {
@@ -487,116 +794,466 @@
     .g7 { right: 30px; height: 24px; animation-delay: -1.2s; }
     .g8 { right: 25px; height: 20px; animation-delay: -1.4s; }
     .g9 { right: 20px; height: 26px; animation-delay: -1.6s; }
+
+    /* Time of Day Themes */
+    .scene.scene--sunset .sky {
+      background: linear-gradient(
+        to bottom,
+        #1e1b4b 0%,
+        #7c2d12 34%,
+        #ea580c 68%,
+        #fde047 100%
+      );
+    }
+
+    .scene.scene--sunset .sun {
+      top: 165px;
+      right: 140px;
+      background: radial-gradient(circle, #ffedd5 0%, #fb923c 55%, rgba(234, 88, 12, 0) 72%);
+      box-shadow: 0 0 70px #fb923c, 0 0 110px rgba(249, 115, 22, 0.55);
+    }
+
+    .scene.scene--sunset .sun::after {
+      background: #fed7aa;
+    }
+
+    .scene.scene--sunset .cloud,
+    .scene.scene--sunset .cloud::before,
+    .scene.scene--sunset .cloud::after {
+      background: #fed7aa;
+    }
+
+    .scene.scene--sunset .cloud {
+      opacity: 0.85;
+    }
+
+    .scene.scene--sunset .mountains,
+    .scene.scene--sunset .hill,
+    .scene.scene--sunset .tree,
+    .scene.scene--sunset .barn,
+    .scene.scene--sunset .windmill,
+    .scene.scene--sunset .fence,
+    .scene.scene--sunset .path,
+    .scene.scene--sunset .flower,
+    .scene.scene--sunset .grass {
+      filter: brightness(0.84) sepia(0.22) saturate(1.15);
+    }
+
+    .scene.scene--sunset .barn-window {
+      background: #fde047;
+      box-shadow: 0 0 12px rgba(253, 224, 71, 0.85);
+    }
+
+    /* Starry Night Mode */
+    .scene.scene--night .sky {
+      background: linear-gradient(
+        to bottom,
+        #020617 0%,
+        #0f172a 48%,
+        #1e293b 82%,
+        #334155 100%
+      );
+    }
+
+    .scene.scene--night .sky::after {
+      opacity: 0.95;
+    }
+
+    .scene.scene--night .sun {
+      top: 46px;
+      right: 110px;
+      background: radial-gradient(circle, #f8fafc 0%, #cbd5e1 48%, rgba(148, 163, 184, 0) 70%);
+      box-shadow: 0 0 40px rgba(226, 232, 240, 0.6), 0 0 85px rgba(148, 163, 184, 0.35);
+    }
+
+    .scene.scene--night .sun::after {
+      background: #f1f5f9;
+      box-shadow: inset -10px -6px 0 rgba(148, 163, 184, 0.45);
+    }
+
+    .scene.scene--night .cloud,
+    .scene.scene--night .cloud::before,
+    .scene.scene--night .cloud::after {
+      background: #334155;
+    }
+
+    .scene.scene--night .cloud {
+      opacity: 0.45;
+    }
+
+    .scene.scene--night .bird {
+      opacity: 0.15;
+    }
+
+    .scene.scene--night .mountains,
+    .scene.scene--night .hill,
+    .scene.scene--night .tree,
+    .scene.scene--night .windmill,
+    .scene.scene--night .fence,
+    .scene.scene--night .path,
+    .scene.scene--night .grass {
+      filter: brightness(0.45) saturate(0.75) hue-rotate(15deg);
+    }
+
+    .scene.scene--night .barn {
+      filter: brightness(0.55) saturate(0.85);
+    }
+
+    .scene.scene--night .barn-window {
+      background: #fef08a;
+      box-shadow: 0 0 18px #facc15, 0 0 32px rgba(250, 204, 21, 0.75);
+    }
+
+    .scene.scene--night .flower {
+      filter: brightness(0.65);
+    }
+
+    /* Technical Spec Card */
+    .spec-card {
+      margin-top: 1.25rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .spec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .spec-header h2 {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .spec-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .spec-pill {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+    }
+
+    .spec-pill-title {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .spec-pill-sub {
+      font-size: 0.76rem;
+      color: var(--text-faint);
+      margin-top: 0.15rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      font-size: 0.82rem;
+      color: var(--text-faint);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 720px) {
+      .spec-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .showcase-card {
+        padding: 0.85rem;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="scene">
-    <!-- Sky -->
-    <div class="sky"></div>
-
-    <!-- Sun -->
-    <div class="sun"></div>
-
-    <!-- Clouds -->
-    <div class="cloud cloud-1"></div>
-    <div class="cloud cloud-2"></div>
-    <div class="cloud cloud-3"></div>
-
-    <!-- Mountains -->
-    <div class="mountains">
-      <div class="mountain mountain-1"></div>
-      <div class="mountain mountain-2"></div>
-      <div class="mountain mountain-3"></div>
-      <div class="mountain mountain-4"></div>
-    </div>
-
-    <!-- Hills -->
-    <div class="hill hill-back"></div>
-    <div class="hill hill-mid-1"></div>
-    <div class="hill hill-mid-2"></div>
-
-    <!-- Trees -->
-    <div class="tree tree-1">
-      <div class="tree-foliage"></div>
-      <div class="tree-trunk"></div>
-    </div>
-    <div class="tree tree-2">
-      <div class="tree-foliage"></div>
-      <div class="tree-trunk"></div>
-    </div>
-    <div class="tree tree-3">
-      <div class="tree-foliage"></div>
-      <div class="tree-trunk"></div>
-    </div>
-
-    <!-- Barn -->
-    <div class="barn">
-      <div class="barn-roof"></div>
-      <div class="barn-body">
-        <div class="barn-door"></div>
-        <div class="barn-window"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a class="back-link" href="/">&larr; Back to Amos Davis</a>
+        <div class="page-title-group">
+          <h1>Scenic Country</h1>
+          <span class="badge-art">Pure CSS Art</span>
+        </div>
       </div>
-      <div class="silo"></div>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+        <span id="themeIcon" aria-hidden="true">☀</span>
+        <span id="themeLabel">Light</span>
+      </button>
     </div>
+  </header>
 
-    <!-- Windmill -->
-    <div class="windmill">
-      <div class="windmill-tower"></div>
-      <div class="windmill-blades">
-        <div class="blade"></div>
-        <div class="blade"></div>
-        <div class="blade"></div>
-        <div class="blade"></div>
-        <div class="windmill-center"></div>
+  <main class="container">
+    <section class="showcase-card" aria-label="Interactive CSS art scene">
+      <div class="controls-bar">
+        <div class="control-group" role="group" aria-label="Time of day">
+          <span class="control-label">Atmosphere</span>
+          <button class="ctrl-btn active" type="button" data-time="day">Day</button>
+          <button class="ctrl-btn" type="button" data-time="sunset">Golden Hour / Sunset</button>
+          <button class="ctrl-btn" type="button" data-time="night">Starry Night</button>
+        </div>
+        <div class="control-group">
+          <button id="animToggleBtn" class="ctrl-btn" type="button" aria-pressed="false">Pause Animations</button>
+        </div>
       </div>
+
+      <div class="scene-frame">
+        <div id="sceneViewport" class="scene-viewport">
+          <div id="scene" class="scene">
+            <!-- Sky -->
+            <div class="sky"></div>
+
+            <!-- Sun -->
+            <div class="sun"></div>
+
+            <!-- Clouds -->
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+
+            <!-- Mountains -->
+            <div class="mountains">
+              <div class="mountain mountain-1"></div>
+              <div class="mountain mountain-2"></div>
+              <div class="mountain mountain-3"></div>
+              <div class="mountain mountain-4"></div>
+            </div>
+
+            <!-- Hills -->
+            <div class="hill hill-back"></div>
+            <div class="hill hill-mid-1"></div>
+            <div class="hill hill-mid-2"></div>
+
+            <!-- Trees -->
+            <div class="tree tree-1">
+              <div class="tree-foliage"></div>
+              <div class="tree-trunk"></div>
+            </div>
+            <div class="tree tree-2">
+              <div class="tree-foliage"></div>
+              <div class="tree-trunk"></div>
+            </div>
+            <div class="tree tree-3">
+              <div class="tree-foliage"></div>
+              <div class="tree-trunk"></div>
+            </div>
+
+            <!-- Barn -->
+            <div class="barn">
+              <div class="barn-roof"></div>
+              <div class="barn-body">
+                <div class="barn-door"></div>
+                <div class="barn-window"></div>
+              </div>
+              <div class="silo"></div>
+            </div>
+
+            <!-- Windmill -->
+            <div class="windmill">
+              <div class="windmill-tower"></div>
+              <div class="windmill-blades">
+                <div class="blade"></div>
+                <div class="blade"></div>
+                <div class="blade"></div>
+                <div class="blade"></div>
+                <div class="windmill-center"></div>
+              </div>
+            </div>
+
+            <!-- Front hills -->
+            <div class="hill hill-front-1"></div>
+            <div class="hill hill-front-2"></div>
+            <div class="hill hill-front-3"></div>
+
+            <!-- Path -->
+            <div class="path"></div>
+
+            <!-- Fence -->
+            <div class="fence">
+              <div class="fence-post"></div>
+              <div class="fence-post"></div>
+              <div class="fence-post"></div>
+              <div class="fence-post"></div>
+              <div class="fence-post"></div>
+            </div>
+
+            <!-- Flowers -->
+            <div class="flower flower-yellow f1"></div>
+            <div class="flower flower-red f2"></div>
+            <div class="flower flower-white f3"></div>
+            <div class="flower flower-purple f4"></div>
+            <div class="flower flower-yellow f5"></div>
+            <div class="flower flower-red f6"></div>
+            <div class="flower flower-purple f7"></div>
+            <div class="flower flower-white f8"></div>
+            <div class="flower flower-yellow f9"></div>
+            <div class="flower flower-red f10"></div>
+            <div class="flower flower-purple f11"></div>
+            <div class="flower flower-white f12"></div>
+
+            <!-- Grass -->
+            <div class="grass g1"></div>
+            <div class="grass g2"></div>
+            <div class="grass g3"></div>
+            <div class="grass g4"></div>
+            <div class="grass g5"></div>
+            <div class="grass g6"></div>
+            <div class="grass g7"></div>
+            <div class="grass g8"></div>
+            <div class="grass g9"></div>
+
+            <!-- Birds -->
+            <div class="bird bird-1"></div>
+            <div class="bird bird-2"></div>
+            <div class="bird bird-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-card" aria-label="Technical specifications">
+      <div class="spec-header">
+        <h2>// Technical Spec</h2>
+        <span style="font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint);">800&times;500 proportional viewport</span>
+      </div>
+      <p class="spec-desc">
+        Every mountain, cloud, windmill blade, barn timber, bird wing, and wildflower is built purely from layered HTML elements and CSS geometry — zero raster images or SVGs inside the scene canvas.
+      </p>
+      <div class="spec-grid">
+        <div class="spec-pill">
+          <div class="spec-pill-title">Pure HTML/CSS</div>
+          <div class="spec-pill-sub">Box geometry, border triangles &amp; pseudo-elements</div>
+        </div>
+        <div class="spec-pill">
+          <div class="spec-pill-title">0 External Images</div>
+          <div class="spec-pill-sub">Self-contained rendering with zero asset requests</div>
+        </div>
+        <div class="spec-pill">
+          <div class="spec-pill-title">Keyframe Animations</div>
+          <div class="spec-pill-sub">6 independent animations (sun, clouds, blades, birds, flora)</div>
+        </div>
+        <div class="spec-pill">
+          <div class="spec-pill-title">CSS Gradients &amp; Clip-Paths</div>
+          <div class="spec-pill-sub">Atmospheric sky layers, polygonal tower &amp; perspective path</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><a href="/">&larr; Return to Portfolio</a></div>
+      <div><a href="https://github.com/amosdavis">github.com/amosdavis</a></div>
     </div>
+  </footer>
 
-    <!-- Front hills -->
-    <div class="hill hill-front-1"></div>
-    <div class="hill hill-front-2"></div>
-    <div class="hill hill-front-3"></div>
+  <script>
+    (function () {
+      'use strict';
 
-    <!-- Path -->
-    <div class="path"></div>
+      // Theme Toggle
+      var themeToggle = document.getElementById('themeToggle');
+      var themeIcon = document.getElementById('themeIcon');
+      var themeLabel = document.getElementById('themeLabel');
 
-    <!-- Fence -->
-    <div class="fence">
-      <div class="fence-post"></div>
-      <div class="fence-post"></div>
-      <div class="fence-post"></div>
-      <div class="fence-post"></div>
-      <div class="fence-post"></div>
-    </div>
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('amosdavis-theme', theme); } catch (e) {}
+        if (theme === 'light') {
+          themeIcon.textContent = '\u263E';
+          themeLabel.textContent = 'Dark';
+          themeToggle.setAttribute('aria-pressed', 'true');
+        } else {
+          themeIcon.textContent = '\u2600';
+          themeLabel.textContent = 'Light';
+          themeToggle.setAttribute('aria-pressed', 'false');
+        }
+      }
 
-    <!-- Flowers -->
-    <div class="flower flower-yellow f1"></div>
-    <div class="flower flower-red f2"></div>
-    <div class="flower flower-white f3"></div>
-    <div class="flower flower-purple f4"></div>
-    <div class="flower flower-yellow f5"></div>
-    <div class="flower flower-red f6"></div>
-    <div class="flower flower-purple f7"></div>
-    <div class="flower flower-white f8"></div>
-    <div class="flower flower-yellow f9"></div>
-    <div class="flower flower-red f10"></div>
-    <div class="flower flower-purple f11"></div>
-    <div class="flower flower-white f12"></div>
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
 
-    <!-- Grass -->
-    <div class="grass g1"></div>
-    <div class="grass g2"></div>
-    <div class="grass g3"></div>
-    <div class="grass g4"></div>
-    <div class="grass g5"></div>
-    <div class="grass g6"></div>
-    <div class="grass g7"></div>
-    <div class="grass g8"></div>
-    <div class="grass g9"></div>
+      themeToggle.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyTheme(next);
+      });
 
-    <!-- Birds -->
-    <div class="bird bird-1"></div>
-    <div class="bird bird-2"></div>
-    <div class="bird bird-3"></div>
-  </div>
+      // Time of Day Switcher
+      var scene = document.getElementById('scene');
+      var timeButtons = document.querySelectorAll('[data-time]');
+
+      timeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-time');
+          timeButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          scene.classList.remove('scene--sunset', 'scene--night');
+          if (mode === 'sunset') scene.classList.add('scene--sunset');
+          if (mode === 'night') scene.classList.add('scene--night');
+        });
+      });
+
+      // Animation Play/Pause Toggle
+      var animToggleBtn = document.getElementById('animToggleBtn');
+      animToggleBtn.addEventListener('click', function () {
+        var paused = scene.classList.toggle('scene--paused');
+        animToggleBtn.classList.toggle('active', paused);
+        animToggleBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        animToggleBtn.textContent = paused ? 'Play Animations' : 'Pause Animations';
+      });
+
+      // Proportional Responsive Scaling
+      var sceneViewport = document.getElementById('sceneViewport');
+      function scaleScene() {
+        if (!sceneViewport || !scene) return;
+        var w = sceneViewport.clientWidth;
+        var factor = Math.min(1, w / 800);
+        scene.style.transform = factor < 1 ? 'scale(' + factor + ')' : 'none';
+      }
+
+      scaleScene();
+      window.addEventListener('resize', scaleScene);
+    })();
+  </script>
 </body>
 </html>
