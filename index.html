@@ -1,76 +1,40 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Amos Davis — Software &amp; Systems Engineering</title>
-  <meta name="description" content="Amos Davis — Software & Systems Engineering. Linux kernel modules, post-quantum cryptography, distributed hypervisors, and Go/C systems software.">
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('amosdavis-theme');
-        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
-    })();
-  </script>
+  <title>Amos Davis — Software &amp; Systems Architecture</title>
+  <meta name="description" content="Amos Davis — Software & Systems Architecture. Linux kernel modules, post-quantum cryptography, distributed hypervisors, Go libraries, and interactive HTML5 experiences.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root,
-    [data-theme="dark"] {
-      --bg: #0a0e17;
-      --bg-elevated: #111827;
-      --bg-terminal: #070a10;
-      --surface-hover: #1a2336;
-      --surface-subtle: rgba(255, 255, 255, 0.03);
-      --border: #1e293b;
-      --border-strong: #334155;
-      --border-glow: rgba(56, 189, 248, 0.35);
-      --text: #e2e8f0;
-      --text-muted: #94a3b8;
-      --text-faint: #64748b;
-      --accent: #38bdf8;
-      --accent-secondary: #f43f5e;
-      --accent-green: #10b981;
-      --accent-purple: #a855f7;
-      --accent-amber: #f59e0b;
-      --nav-bg: rgba(10, 14, 23, 0.82);
-      --grid-color: rgba(56, 189, 248, 0.045);
-      --hero-glow-1: rgba(56, 189, 248, 0.14);
-      --hero-glow-2: rgba(244, 63, 94, 0.10);
-      --shadow-card: 0 10px 30px -12px rgba(0, 0, 0, 0.65);
-      --shadow-glow: 0 0 24px -6px rgba(56, 189, 248, 0.25);
-      --mono: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', 'Menlo', 'Consolas', 'Liberation Mono', monospace;
-      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    }
-
-    [data-theme="light"] {
-      --bg: #f8fafc;
-      --bg-elevated: #ffffff;
-      --bg-terminal: #0f172a;
-      --surface-hover: #f1f5f9;
-      --surface-subtle: rgba(15, 23, 42, 0.025);
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --border-glow: rgba(2, 132, 199, 0.3);
-      --text: #0f172a;
-      --text-muted: #475569;
-      --text-faint: #64748b;
-      --accent: #0284c7;
-      --accent-secondary: #e11d48;
-      --accent-green: #059669;
-      --accent-purple: #7c3aed;
+    :root {
+      --bg-canvas: #faf8f5;
+      --bg-surface: rgba(255, 255, 255, 0.84);
+      --bg-surface-solid: #ffffff;
+      --bg-subtle: #f2efe9;
+      --ink: #111318;
+      --ink-secondary: #4a505c;
+      --ink-tertiary: #7c828f;
+      --border-hairline: rgba(17, 19, 24, 0.08);
+      --border-strong: rgba(17, 19, 24, 0.14);
+      --accent-cobalt: #2563eb;
+      --accent-indigo: #4f46e5;
+      --accent-emerald: #059669;
       --accent-amber: #d97706;
-      --nav-bg: rgba(248, 250, 252, 0.85);
-      --grid-color: rgba(15, 23, 42, 0.045);
-      --hero-glow-1: rgba(2, 132, 199, 0.10);
-      --hero-glow-2: rgba(225, 29, 72, 0.07);
-      --shadow-card: 0 10px 28px -14px rgba(15, 23, 42, 0.14);
-      --shadow-glow: 0 8px 24px -8px rgba(2, 132, 199, 0.22);
+      --accent-rose: #e11d48;
+      --shadow-sculpted: 0 1px 2px rgba(17, 19, 24, 0.03), 0 12px 32px -8px rgba(17, 19, 24, 0.06), 0 24px 60px -16px rgba(17, 19, 24, 0.04);
+      --shadow-hover: 0 2px 6px rgba(17, 19, 24, 0.04), 0 20px 44px -10px rgba(37, 99, 235, 0.12), 0 32px 72px -18px rgba(17, 19, 24, 0.08);
+      --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
     }
 
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -78,25 +42,26 @@
 
     html {
       scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--ink);
     }
 
     body {
-      font-family: var(--sans);
-      color: var(--text);
-      background-color: var(--bg);
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
       background-image:
-        radial-gradient(ellipse 80% 50% at 15% -10%, var(--hero-glow-1), transparent 60%),
-        radial-gradient(ellipse 60% 40% at 85% 0%, var(--hero-glow-2), transparent 55%),
-        radial-gradient(var(--grid-color) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 24px 24px;
-      background-attachment: fixed;
+        radial-gradient(ellipse 90% 55% at 10% -5%, rgba(37, 99, 235, 0.07), transparent 60%),
+        radial-gradient(ellipse 75% 50% at 92% 8%, rgba(217, 119, 6, 0.06), transparent 55%),
+        radial-gradient(ellipse 65% 45% at 50% 95%, rgba(79, 70, 229, 0.045), transparent 60%);
       line-height: 1.6;
       min-height: 100vh;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     a {
-      color: var(--accent);
+      color: var(--accent-cobalt);
       text-decoration: none;
     }
 
@@ -105,981 +70,1060 @@
     }
 
     code, pre, .mono {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
     }
 
     .container {
-      max-width: 1040px;
+      width: 100%;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 1.5rem;
     }
 
-    /* Sticky Top Nav */
-    .topbar {
+    /* Floating Architectural Pill Navigation */
+    .floating-nav-wrap {
       position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      top: 1rem;
+      z-index: 60;
+      padding: 0 1.5rem;
+      pointer-events: none;
     }
 
-    .topbar-inner {
+    .floating-nav {
+      pointer-events: auto;
+      max-width: 960px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 58px;
       gap: 1rem;
+      padding: 0.5rem 0.65rem 0.5rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 8px 30px -8px rgba(17, 19, 24, 0.09), 0 1px 2px rgba(17, 19, 24, 0.04);
     }
 
-    .brand {
+    .nav-brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      font-family: var(--mono);
+      gap: 0.65rem;
+      color: var(--ink);
+      font-weight: 700;
       font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text);
+      letter-spacing: -0.015em;
       text-decoration: none;
-      letter-spacing: -0.01em;
     }
 
-    .brand:hover {
+    .nav-brand:hover {
       text-decoration: none;
-      color: var(--accent);
     }
 
-    .brand-prompt {
-      color: var(--accent);
-    }
-
-    .brand-cursor {
-      display: inline-block;
-      width: 8px;
-      height: 15px;
-      background: var(--accent-secondary);
-      border-radius: 1px;
-      animation: blink 1.1s steps(2, start) infinite;
-    }
-
-    @keyframes blink {
-      to { visibility: hidden; }
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .nav-link {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      font-weight: 500;
-      padding: 0.35rem 0.65rem;
-      border-radius: 6px;
-      transition: color 0.15s, background-color 0.15s;
+    .monogram {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--ink) 0%, #2d3444 100%);
+      color: #ffffff;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-    }
-
-    .nav-link:hover {
-      color: var(--text);
-      background: var(--surface-hover);
-      text-decoration: none;
-    }
-
-    .theme-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--bg-elevated);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.38rem 0.72rem;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: border-color 0.15s, background-color 0.15s, transform 0.1s;
-    }
-
-    .theme-toggle:hover {
-      border-color: var(--border-glow);
-      background: var(--surface-hover);
-    }
-
-    .theme-toggle:active {
-      transform: scale(0.97);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 3rem 0 2.25rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 2rem;
-      box-shadow: var(--shadow-card);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-purple), var(--accent-secondary));
-    }
-
-    .hero-main {
-      display: flex;
-      align-items: center;
-      gap: 1.75rem;
-    }
-
-    .avatar-wrap {
-      position: relative;
-      flex-shrink: 0;
-      padding: 3px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
-      box-shadow: 0 0 25px rgba(56, 189, 248, 0.25);
-    }
-
-    .avatar {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      display: block;
-      border: 3px solid var(--bg-elevated);
-      background: var(--bg);
-    }
-
-    .status-dot {
-      position: absolute;
-      bottom: 5px;
-      right: 5px;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      background: var(--accent-green);
-      border: 3px solid var(--bg-elevated);
-      box-shadow: 0 0 8px var(--accent-green);
-    }
-
-    .hero-kicker {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 0.35rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .hero h1 {
-      font-size: 2.15rem;
-      font-weight: 750;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-    }
-
-    .hero-subtitle {
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-style: italic;
       font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-top: 0.45rem;
-      max-width: 68ch;
+      letter-spacing: -0.02em;
+      box-shadow: 0 4px 10px -2px rgba(17, 19, 24, 0.25);
     }
 
-    .hero-actions {
+    .nav-links {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 0.75rem;
-      margin-top: 1.1rem;
+      gap: 0.25rem;
     }
 
-    .btn-primary,
-    .btn-ghost {
+    .nav-links a {
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.42rem 0.82rem;
+      border-radius: 999px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      background: rgba(17, 19, 24, 0.045);
+      text-decoration: none;
+    }
+
+    .nav-github-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      font-size: 0.85rem;
+      padding: 0.46rem 0.95rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.82rem;
       font-weight: 600;
-      padding: 0.48rem 0.9rem;
-      border-radius: 8px;
-      transition: all 0.15s ease;
       text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #06101c;
-      border: 1px solid transparent;
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.08);
+    .nav-github-pill:hover {
+      background: var(--accent-cobalt);
       text-decoration: none;
       transform: translateY(-1px);
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.45);
     }
 
-    .btn-ghost {
-      background: var(--surface-subtle);
-      color: var(--text);
-      border: 1px solid var(--border);
+    /* Interactive HTML5 Canvas Hero Stage */
+    .hero-stage {
+      position: relative;
+      overflow: hidden;
+      margin-top: -3.25rem;
+      padding: 6.5rem 0 3.75rem;
+      border-bottom: 1px solid var(--border-hairline);
     }
 
-    .btn-ghost:hover {
-      border-color: var(--border-glow);
-      background: var(--surface-hover);
+    #heroCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.34rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-cobalt);
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 8px rgba(17, 19, 24, 0.04);
+      margin-bottom: 1.15rem;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+    }
+
+    .hero-title {
+      font-size: clamp(2.45rem, 4.7vw, 3.85rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.07;
+      color: var(--ink);
+    }
+
+    .hero-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.1em;
+      color: var(--accent-indigo);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-lead {
+      margin-top: 1.15rem;
+      font-size: 1.06rem;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+      line-height: 1.65;
+    }
+
+    .hero-cta-row {
+      margin-top: 1.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn-editorial {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.3rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
       text-decoration: none;
     }
 
-    /* Telemetry Strip */
-    .telemetry-strip {
-      margin-top: 1.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.85rem;
+    .btn-editorial.primary {
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -8px rgba(17, 19, 24, 0.38);
     }
 
-    .telemetry-item {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.65rem 0.9rem;
+    .btn-editorial.primary:hover {
+      background: var(--accent-cobalt);
+      transform: translateY(-2px);
+      text-decoration: none;
+      box-shadow: 0 14px 28px -8px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-editorial.secondary {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-editorial.secondary:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      text-decoration: none;
+      box-shadow: var(--shadow-sculpted);
+    }
+
+    /* Sculpted Profile Figure Card */
+    .profile-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      outline: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sculpted);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      box-shadow: 0 6px 18px -4px rgba(17, 19, 24, 0.18);
+      flex-shrink: 0;
+    }
+
+    .profile-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .profile-role {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    .profile-bio {
+      margin-top: 1rem;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .telemetry-grid {
+      margin-top: 1.25rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .telemetry-cell {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.75rem;
     }
 
     .telemetry-label {
-      font-family: var(--mono);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-faint);
+      letter-spacing: 0.05em;
+      color: var(--ink-tertiary);
     }
 
-    .telemetry-value {
-      font-family: var(--mono);
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text);
+    .telemetry-val {
       margin-top: 0.15rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      font-family: var(--font-mono);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .telemetry-value .accent {
-      color: var(--accent);
-    }
-
-    /* Filter Toolbar */
+    /* Main Content & Filter Controls */
     main {
-      padding: 2rem 0 4rem;
+      padding: 3rem 0 5rem;
     }
 
-    .filter-toolbar {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.9rem 1.1rem;
-      margin-bottom: 2rem;
+    .showcase-toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.9rem;
-      box-shadow: var(--shadow-card);
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-heading-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cobalt);
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .section-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent-indigo);
+    }
+
+    .filter-controls {
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 0.75rem 1rem;
+      box-shadow: 0 4px 16px -6px rgba(17, 19, 24, 0.05);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
     }
 
     .filter-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
 
     .filter-pill {
-      background: var(--surface-subtle);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-secondary);
+      border: 1px solid transparent;
       border-radius: 999px;
-      padding: 0.35rem 0.8rem;
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      font-weight: 500;
+      padding: 0.42rem 0.9rem;
+      font-family: var(--font-sans);
+      font-size: 0.81rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
 
     .filter-pill:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
+      color: var(--ink);
+      background: var(--bg-subtle);
     }
 
     .filter-pill.active {
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      border-color: var(--accent);
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: 0 4px 12px -4px rgba(17, 19, 24, 0.3);
     }
 
-    [data-theme="light"] .filter-pill.active {
-      background: rgba(2, 132, 199, 0.12);
-    }
-
-    .search-wrap {
+    .search-box {
       position: relative;
       flex: 1 1 240px;
-      max-width: 320px;
+      max-width: 310px;
       display: flex;
       align-items: center;
     }
 
-    .search-icon {
+    .search-box svg {
       position: absolute;
-      left: 0.75rem;
-      color: var(--text-faint);
+      left: 0.8rem;
+      color: var(--ink-tertiary);
       pointer-events: none;
-      display: flex;
     }
 
     .search-input {
       width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.45rem 2.2rem 0.45rem 2.15rem;
-      font-family: var(--mono);
-      font-size: 0.8rem;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.48rem 1rem 0.48rem 2.3rem;
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
     }
 
     .search-input::placeholder {
-      color: var(--text-faint);
+      color: var(--ink-tertiary);
     }
 
     .search-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+      background: #ffffff;
+      border-color: rgba(37, 99, 235, 0.35);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.09);
     }
 
-    .search-kbd {
-      position: absolute;
-      right: 0.55rem;
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--text-faint);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.05rem 0.38rem;
-      pointer-events: none;
-    }
-
-    /* Section Headers */
-    .section-block {
-      margin-bottom: 2.5rem;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .section-title-group {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .section-prefix {
-      font-family: var(--mono);
-      color: var(--accent-secondary);
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    .section-header h2 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .count-badge {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-    }
-
-    .section-action-btn {
-      background: var(--bg-elevated);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 0.35rem 0.7rem;
-      font-family: var(--mono);
+    .results-meta {
+      font-family: var(--font-mono);
       font-size: 0.75rem;
-      cursor: pointer;
-      transition: all 0.15s;
+      color: var(--ink-tertiary);
     }
 
-    .section-action-btn:hover {
-      color: var(--text);
-      border-color: var(--border-glow);
-      background: var(--surface-hover);
-    }
-
-    /* Featured Grid */
-    .pages-grid {
+    /* 12-Column Bento Grid */
+    .bento-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.25rem;
     }
 
-    .page-card {
+    .bento-card {
+      --spot-x: 50%;
+      --spot-y: 50%;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
       position: relative;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-      overflow: hidden;
-    }
-
-    .page-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
-      opacity: 0;
-      transition: opacity 0.18s ease;
-    }
-
-    .page-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-glow);
-      box-shadow: var(--shadow-glow);
-      text-decoration: none;
-    }
-
-    .page-card:hover::before {
-      opacity: 1;
-    }
-
-    .page-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .icon-box {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      color: var(--accent);
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-
-    .icon-box.purple {
-      background: rgba(168, 85, 247, 0.12);
-      border-color: rgba(168, 85, 247, 0.25);
-      color: var(--accent-purple);
-    }
-
-    .icon-box.green {
-      background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(16, 185, 129, 0.25);
-      color: var(--accent-green);
-    }
-
-    .icon-box.amber {
-      background: rgba(245, 158, 11, 0.12);
-      border-color: rgba(245, 158, 11, 0.25);
-      color: var(--accent-amber);
-    }
-
-    .icon-box.rose {
-      background: rgba(244, 63, 94, 0.12);
-      border-color: rgba(244, 63, 94, 0.25);
-      color: var(--accent-secondary);
-    }
-
-    .card-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      justify-content: flex-end;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      font-family: var(--mono);
-      font-size: 0.66rem;
-      font-weight: 600;
-      padding: 0.16rem 0.5rem;
-      border-radius: 5px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .badge-kernel {
-      background: rgba(168, 85, 247, 0.14);
-      color: #c084fc;
-      border: 1px solid rgba(168, 85, 247, 0.28);
-    }
-
-    .badge-apt {
-      background: rgba(16, 185, 129, 0.14);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.28);
-    }
-
-    .badge-lib {
-      background: rgba(56, 189, 248, 0.14);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.28);
-    }
-
-    .badge-game {
-      background: rgba(245, 158, 11, 0.14);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.28);
-    }
-
-    .badge-art {
-      background: rgba(244, 63, 94, 0.14);
-      color: #fb7185;
-      border: 1px solid rgba(244, 63, 94, 0.28);
-    }
-
-    [data-theme="light"] .badge-kernel { color: #6d28d9; }
-    [data-theme="light"] .badge-apt { color: #047857; }
-    [data-theme="light"] .badge-lib { color: #0369a1; }
-    [data-theme="light"] .badge-game { color: #b45309; }
-    [data-theme="light"] .badge-art { color: #be123c; }
-
-    .page-card h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .card-arrow {
-      color: var(--text-faint);
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      transition: transform 0.15s, color 0.15s;
-    }
-
-    .page-card:hover .card-arrow {
-      color: var(--accent);
-      transform: translateX(3px);
-    }
-
-    .page-card p {
-      font-size: 0.87rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    .page-card code {
-      font-size: 0.8rem;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      padding: 0.08rem 0.35rem;
-      border-radius: 4px;
-      color: var(--accent);
-    }
-
-    .credit {
-      font-size: 0.77rem;
-      color: var(--text-faint);
-      font-style: italic;
-      margin-top: auto;
-      padding-top: 0.25rem;
-    }
-
-    .card-meta-row {
-      margin-top: auto;
-      padding-top: 0.45rem;
-      border-top: 1px dashed var(--border);
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      color: var(--text-faint);
-    }
-
-    .card-meta-row.is-empty {
-      display: none;
-    }
-
-    /* Repositories List */
-    .repos-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .repo-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.15rem 1.25rem;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .repo-card:hover {
-      border-color: var(--border-strong);
-    }
-
-    .repo-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
-
-    .repo-title-group {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
-
-    .repo-link {
-      font-family: var(--mono);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .lang-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-
-    .lang-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .lang-c { background: #555555; box-shadow: 0 0 0 1px rgba(255,255,255,0.2); }
-    .lang-go { background: #00add8; }
-    .lang-shell { background: #89e051; }
-
-    .repo-metrics {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      font-family: var(--mono);
-      font-size: 0.73rem;
-      color: var(--text-muted);
-    }
-
-    .metric-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.15rem 0.5rem;
-      border-radius: 6px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-    }
-
-    .metric-pill.hidden-metric {
-      display: none;
-    }
-
-    .repo-desc {
-      margin-top: 0.55rem;
-      font-size: 0.89rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* Quick Start Terminal Drawer */
-    .quickstart-details {
-      margin-top: 0.8rem;
-    }
-
-    .quickstart-summary {
-      list-style: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 0.3rem 0.7rem;
-      border-radius: 6px;
-      cursor: pointer;
-      user-select: none;
-      transition: background-color 0.15s, border-color 0.15s;
-    }
-
-    .quickstart-summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .quickstart-summary:hover {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: var(--accent);
-    }
-
-    .quickstart-chevron {
-      display: inline-block;
-      transition: transform 0.18s ease;
-    }
-
-    .quickstart-details[open] .quickstart-chevron {
-      transform: rotate(90deg);
-    }
-
-    .quickstart-panel {
-      margin-top: 0.75rem;
-      background: var(--bg-terminal);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      color: #e2e8f0;
-    }
-
-    .term-tabs {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      padding: 0.5rem 0.75rem;
-      background: rgba(255, 255, 255, 0.03);
-      border-bottom: 1px solid #1e293b;
-    }
-
-    .term-tabs-left {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-
-    .term-dots {
-      display: inline-flex;
-      gap: 5px;
-      margin-right: 0.5rem;
-    }
-
-    .term-dots span {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-    }
-
-    .term-dots .dot-r { background: #ef4444; }
-    .term-dots .dot-y { background: #f59e0b; }
-    .term-dots .dot-g { background: #10b981; }
-
-    .term-tab {
-      background: transparent;
-      color: #94a3b8;
-      border: 1px solid transparent;
-      border-radius: 5px;
-      padding: 0.24rem 0.6rem;
-      font-family: var(--mono);
-      font-size: 0.73rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .term-tab:hover {
-      color: #f8fafc;
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .term-tab.active {
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.32);
-    }
-
-    .term-body {
-      padding: 0.85rem 1rem;
+      grid-column: span 4;
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sculpted);
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
-    }
-
-    .term-pane {
-      display: none;
-    }
-
-    .term-pane.active {
-      display: block;
-    }
-
-    .term-step-note {
-      font-size: 0.79rem;
-      color: #94a3b8;
-      margin-bottom: 0.4rem;
-    }
-
-    .code-wrap {
-      position: relative;
-      background: #030712;
-      border: 1px solid #1e293b;
-      border-radius: 8px;
       overflow: hidden;
+      transform-style: preserve-3d;
+      transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
-    .code-wrap-header {
+    .bento-card.span-8 {
+      grid-column: span 8;
+    }
+
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        460px circle at var(--spot-x) var(--spot-y),
+        rgba(37, 99, 235, 0.085),
+        rgba(79, 70, 229, 0.03) 40%,
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(37, 99, 235, 0.24);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      padding: 0.32rem 0.65rem;
-      background: rgba(255, 255, 255, 0.025);
-      border-bottom: 1px solid #1e293b;
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      color: #64748b;
+      gap: 0.75rem;
+      position: relative;
+      z-index: 1;
     }
 
-    .copy-btn {
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .pill-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
-      background: rgba(255, 255, 255, 0.05);
-      color: #cbd5e1;
-      border: 1px solid #334155;
-      border-radius: 5px;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-cobalt { background: rgba(37, 99, 235, 0.1); color: #1d4ed8; }
+    .badge-indigo { background: rgba(79, 70, 229, 0.1); color: #4338ca; }
+    .badge-emerald { background: rgba(5, 150, 105, 0.1); color: #047857; }
+    .badge-amber { background: rgba(217, 119, 6, 0.11); color: #b45309; }
+    .badge-rose { background: rgba(225, 29, 72, 0.1); color: #be123c; }
+    .badge-stone { background: var(--bg-subtle); color: var(--ink-secondary); }
+
+    .card-gh-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-tertiary);
+      flex-shrink: 0;
+    }
+
+    .card-gh-stats span {
+      background: var(--bg-subtle);
       padding: 0.16rem 0.5rem;
-      font-family: var(--mono);
-      font-size: 0.69rem;
-      cursor: pointer;
-      transition: all 0.15s;
+      border-radius: 999px;
     }
 
-    .copy-btn:hover {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: #38bdf8;
-      color: #38bdf8;
+    .card-title {
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      position: relative;
+      z-index: 1;
     }
 
-    .copy-btn.copied {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: #10b981;
-      color: #34d399;
+    .bento-card.span-8 .card-title {
+      font-size: 1.55rem;
     }
 
-    .code-wrap pre {
-      margin: 0;
-      padding: 0.75rem 0.9rem;
-      overflow-x: auto;
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-desc code {
+      font-size: 0.81rem;
+      background: var(--bg-subtle);
+      color: var(--accent-indigo);
+      padding: 0.08rem 0.35rem;
+      border-radius: 5px;
+    }
+
+    .card-credit {
+      font-size: 0.78rem;
+      color: var(--ink-tertiary);
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Visual Diagram & Preview Stages inside Bento Cards */
+    .visual-stage {
+      background: linear-gradient(145deg, #f6f4ef 0%, #ffffff 100%);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .visual-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Miniature Scenic Country Preview */
+    .mini-country {
+      position: relative;
+      height: 112px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 58%, #fef3c7 100%);
+      border: 1px solid rgba(17, 19, 24, 0.07);
+    }
+
+    .mini-country-sun {
+      position: absolute;
+      top: 16px;
+      right: 26px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fde047 0%, #f59e0b 75%);
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.8);
+    }
+
+    .mini-country-cloud {
+      position: absolute;
+      top: 22px;
+      left: 24px;
+      width: 44px;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 12px -6px 0 2px rgba(255, 255, 255, 0.9), 115px 10px 0 -2px rgba(255, 255, 255, 0.85);
+    }
+
+    .mini-country-hill-back {
+      position: absolute;
+      bottom: -24px;
+      left: -20px;
+      width: 220px;
+      height: 76px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #84cc16, #4d7c0f);
+    }
+
+    .mini-country-hill-front {
+      position: absolute;
+      bottom: -30px;
+      right: -24px;
+      width: 250px;
+      height: 82px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #4ade80, #15803d);
+    }
+
+    .mini-country-barn {
+      position: absolute;
+      bottom: 24px;
+      right: 54px;
+      width: 24px;
+      height: 18px;
+      background: #9a3412;
+      border-radius: 2px;
+    }
+
+    .mini-country-barn::before {
+      content: '';
+      position: absolute;
+      top: -11px;
+      left: -3px;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-bottom: 12px solid #dc2626;
+    }
+
+    /* Miniature Duck Song Preview */
+    .mini-duck-banner {
+      position: relative;
+      height: 112px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fef9c3 0%, #fde68a 45%, #ede9fe 100%);
+      border: 1px solid rgba(17, 19, 24, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+    }
+
+    .mini-duck-badge-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .mini-duck-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #6b21a8;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    /* Card Action Row */
+    .card-actions {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
       font-size: 0.79rem;
-      line-height: 1.55;
-      color: #e2e8f0;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      text-decoration: none;
+      transition: all 0.15s ease;
     }
 
-    .code-wrap code {
-      font-family: var(--mono);
-      white-space: pre;
+    .card-btn:hover {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .card-btn.accent {
+      background: rgba(37, 99, 235, 0.08);
+      border-color: rgba(37, 99, 235, 0.22);
+      color: var(--accent-cobalt);
+    }
+
+    .card-btn.accent:hover {
+      background: var(--accent-cobalt);
+      border-color: var(--accent-cobalt);
+      color: #ffffff;
+    }
+
+    .card-link-plain {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      padding: 0.35rem 0.5rem;
+      text-decoration: none;
+    }
+
+    .card-link-plain:hover {
+      color: var(--accent-cobalt);
+      text-decoration: none;
+    }
+
+    .is-hidden {
+      display: none !important;
     }
 
     .empty-state {
       display: none;
       text-align: center;
-      padding: 2.5rem 1.5rem;
-      background: var(--bg-elevated);
+      padding: 3rem 1.5rem;
+      background: var(--bg-surface);
       border: 1px dashed var(--border-strong);
-      border-radius: 12px;
-      color: var(--text-muted);
+      border-radius: var(--radius-xl);
+      color: var(--ink-secondary);
     }
 
     .empty-state.visible {
       display: block;
     }
 
-    .empty-state button {
-      margin-top: 0.85rem;
+    /* Accessible Quick-Start Reference Accordion */
+    .reference-section {
+      margin-top: 3.25rem;
     }
 
-    .is-filtered-out {
-      display: none !important;
+    .reference-details {
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sculpted);
+      overflow: hidden;
+    }
+
+    .reference-summary {
+      list-style: none;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .reference-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .reference-summary-sub {
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-left: 0.5rem;
+    }
+
+    .reference-chevron {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      transition: transform 0.2s ease;
+    }
+
+    .reference-details[open] .reference-chevron {
+      transform: rotate(90deg);
+    }
+
+    .reference-body {
+      padding: 0 1.5rem 1.5rem;
+      border-top: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      padding-top: 1.25rem;
+    }
+
+    .ref-item {
+      background: #ffffff;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .ref-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .ref-item-head a {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .ref-item-head a:hover {
+      color: var(--accent-cobalt);
+    }
+
+    /* Light Sculpted Code Surfaces */
+    .code-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .code-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.35rem 0.75rem;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .copy-btn {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 0.16rem 0.6rem;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .copy-btn.copied {
+      background: var(--accent-emerald);
+      border-color: var(--accent-emerald);
+      color: #ffffff;
+    }
+
+    .code-card pre {
+      padding: 0.75rem 0.9rem;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .code-card code {
+      white-space: pre;
+    }
+
+    /* Native HTML5 <dialog> Project Modal */
+    dialog#projectModal {
+      margin: auto;
+      width: min(92vw, 760px);
+      max-height: 88vh;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      color: var(--ink);
+      box-shadow: 0 32px 90px -16px rgba(17, 19, 24, 0.28);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    dialog#projectModal::backdrop {
+      background: rgba(17, 19, 24, 0.38);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .modal-shell {
+      display: flex;
+      flex-direction: column;
+      max-height: 88vh;
+    }
+
+    .modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg-canvas);
+    }
+
+    .modal-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .modal-close:hover {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .modal-body {
+      padding: 1.35rem 1.5rem 1.5rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .modal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .modal-tab {
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.36rem 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .modal-tab:hover {
+      color: var(--ink);
+    }
+
+    .modal-tab.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
     }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 1.75rem 0;
-      font-size: 0.82rem;
-      color: var(--text-faint);
+      border-top: 1px solid var(--border-hairline);
+      padding: 2rem 0;
+      font-size: 0.84rem;
+      color: var(--ink-tertiary);
     }
 
     .footer-inner {
@@ -1091,336 +1135,436 @@
     }
 
     footer a {
-      color: var(--text-muted);
+      color: var(--ink-secondary);
+      font-weight: 600;
     }
 
-    footer a:hover {
-      color: var(--accent);
+    @media (max-width: 960px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      .bento-card,
+      .bento-card.span-8 {
+        grid-column: span 6;
+      }
+      .reference-body {
+        grid-template-columns: 1fr;
+      }
     }
 
-    @media (max-width: 720px) {
-      .hero-main {
-        flex-direction: column;
-        text-align: center;
-      }
-      .hero-kicker,
-      .hero-actions {
-        justify-content: center;
-      }
-      .telemetry-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .nav-hide-mobile {
+    @media (max-width: 680px) {
+      .nav-links {
         display: none;
       }
+      .bento-card,
+      .bento-card.span-8 {
+        grid-column: span 12;
+      }
+      .telemetry-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .search-box {
+        max-width: none;
+      }
     }
 
-    @media (max-width: 480px) {
-      .hero-card {
-        padding: 1.35rem;
-      }
-      .pages-grid {
-        grid-template-columns: 1fr;
-      }
-      .telemetry-strip {
-        grid-template-columns: 1fr;
-      }
-      .search-wrap {
-        max-width: none;
+    @media (prefers-reduced-motion: reduce) {
+      .bento-card {
+        transform: none !important;
       }
     }
   </style>
 </head>
 <body>
-  <nav class="topbar" aria-label="Primary navigation">
-    <div class="container topbar-inner">
-      <a class="brand" href="/">
-        <span class="brand-prompt">~/amosdavis</span>
-        <span class="brand-cursor" aria-hidden="true"></span>
+  <div class="floating-nav-wrap">
+    <nav class="floating-nav" aria-label="Primary navigation">
+      <a class="nav-brand" href="/">
+        <span class="monogram" aria-hidden="true">AD</span>
+        <span>Amos Davis</span>
       </a>
-      <div class="nav-actions">
-        <a class="nav-link nav-hide-mobile" href="#featured">Featured</a>
-        <a class="nav-link nav-hide-mobile" href="#repositories">Repositories</a>
-        <a class="nav-link" href="https://github.com/amosdavis">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          GitHub
-        </a>
-        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
-          <span id="themeIcon" aria-hidden="true">☀</span>
-          <span id="themeLabel">Light</span>
-        </button>
+      <div class="nav-links">
+        <a href="#showcase">Showcase</a>
+        <a href="#systems">Systems</a>
+        <a href="#creative">Creative</a>
+        <a href="#quickstarts">Quick Starts</a>
       </div>
-    </div>
-  </nav>
+      <a class="nav-github-pill" href="https://github.com/amosdavis">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </nav>
+  </div>
 
-  <header class="hero">
-    <div class="container">
-      <div class="hero-card">
-        <div class="hero-main">
-          <div class="avatar-wrap">
-            <img class="avatar" src="https://avatars.githubusercontent.com/u/3028179?v=4" alt="Amos Davis">
-            <span class="status-dot" title="Systems &amp; Kernel Engineering"></span>
-          </div>
-          <div>
-            <div class="hero-kicker">
-              <span>$ whoami</span>
-              <span>&bull;</span>
-              <span>Kernel &bull; Crypto &bull; Distributed Systems</span>
-            </div>
-            <h1>Amos Davis</h1>
-            <p class="hero-subtitle">
-              Software &amp; Systems Engineering — building Linux kernel modules, post-quantum encrypted transport protocols, distributed SMP hypervisors, and high-performance tooling in C &amp; Go.
-            </p>
-            <div class="hero-actions">
-              <a class="btn-primary" href="https://github.com/amosdavis">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                github.com/amosdavis
-              </a>
-              <a class="btn-ghost" href="#repositories">Browse Quick Starts</a>
-              <a class="btn-ghost" href="/duck-song/">Play Duck Song</a>
-            </div>
-          </div>
+  <header class="hero-stage">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="container hero-inner">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Software &amp; Systems Architecture</span>
         </div>
+        <h1 class="hero-title">
+          Sculpting low-level systems, <em>cryptography &amp; interactive web experiences.</em>
+        </h1>
+        <p class="hero-lead">
+          Engineering Linux kernel modules, post-quantum encrypted transport protocols, distributed SMP hypervisors, Go libraries, and expressive HTML5 works.
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn-editorial primary" href="#showcase">Explore Showcase &darr;</a>
+          <a class="btn-editorial secondary" href="#quickstarts">Quick-Start Reference</a>
+          <a class="btn-editorial secondary" href="https://github.com/amosdavis">GitHub Profile &nearr;</a>
+        </div>
+      </div>
 
-        <div class="telemetry-strip" aria-label="Engineering telemetry">
-          <div class="telemetry-item">
-            <div class="telemetry-label">Public Repos</div>
-            <div class="telemetry-value" id="statRepos"><span class="accent">7+</span> featured</div>
+      <figure class="profile-card">
+        <div class="profile-header">
+          <img class="avatar" src="https://avatars.githubusercontent.com/u/3028179?v=4" alt="Amos Davis">
+          <figcaption>
+            <div class="profile-name">Amos Davis</div>
+            <div class="profile-role">Software &amp; Systems Engineering</div>
+          </figcaption>
+        </div>
+        <p class="profile-bio">
+          Building verifiable kernel infrastructure, post-quantum networking, and responsive browser applications hosted on GitHub Pages.
+        </p>
+        <div class="telemetry-grid" aria-label="GitHub repository metrics">
+          <div class="telemetry-cell">
+            <div class="telemetry-label">Repositories</div>
+            <div class="telemetry-val" id="statRepos">7+</div>
           </div>
-          <div class="telemetry-item">
+          <div class="telemetry-cell">
             <div class="telemetry-label">GitHub Stars</div>
-            <div class="telemetry-value" id="statStars"><span class="accent">—</span> total</div>
+            <div class="telemetry-val" id="statStars">&mdash;</div>
           </div>
-          <div class="telemetry-item">
-            <div class="telemetry-label">Core Stack</div>
-            <div class="telemetry-value">C &bull; Go &bull; Kernel &bull; PQC</div>
-          </div>
-          <div class="telemetry-item">
-            <div class="telemetry-label">Latest Activity</div>
-            <div class="telemetry-value" id="statLatest"><span class="accent">active</span></div>
+          <div class="telemetry-cell">
+            <div class="telemetry-label">Languages</div>
+            <div class="telemetry-val" title="C, Go, Kernel, HTML5">C &bull; Go &bull; HTML5</div>
           </div>
         </div>
-      </div>
+      </figure>
     </div>
   </header>
 
   <main class="container">
-    <div class="filter-toolbar" role="region" aria-label="Filter projects and pages">
-      <div class="filter-pills" role="group" aria-label="Category filter">
-        <button class="filter-pill active" type="button" data-filter="all">All</button>
-        <button class="filter-pill" type="button" data-filter="kernel">Kernel &amp; Systems</button>
-        <button class="filter-pill" type="button" data-filter="c">C</button>
-        <button class="filter-pill" type="button" data-filter="go">Go</button>
-        <button class="filter-pill" type="button" data-filter="shell">Shell</button>
-        <button class="filter-pill" type="button" data-filter="web">Web &amp; Games</button>
-      </div>
-      <div class="search-wrap">
-        <span class="search-icon" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        </span>
-        <input id="projectSearch" class="search-input" type="search" placeholder="Filter projects, protocols, tags..." aria-label="Filter projects, protocols, or tags">
-        <span class="search-kbd" aria-hidden="true">/</span>
-      </div>
-    </div>
-
-    <section id="featured" class="section-block">
-      <div class="section-header">
-        <div class="section-title-group">
-          <span class="section-prefix">#</span>
-          <h2>Pages &amp; Sites</h2>
-          <span class="count-badge" id="featuredCount">6 / 6</span>
+    <section id="showcase" aria-labelledby="showcaseHeading">
+      <div class="showcase-toolbar">
+        <div class="section-heading-group">
+          <span class="section-kicker">Curated Portfolio</span>
+          <h2 id="showcaseHeading" class="section-title">Featured Systems, Libraries &amp; <em>Interactive Works</em></h2>
         </div>
+        <div class="results-meta" id="resultsCount">9 items shown</div>
       </div>
 
-      <div class="pages-grid" id="featuredGrid">
-        <a class="page-card" href="https://github.com/amosdavis/POOL" data-repo="POOL" data-lang="c" data-tags="kernel systems c apt pqc crypto networking transport">
-          <div class="page-card-top">
-            <div class="icon-box" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </div>
-            <div class="card-badges">
-              <span class="badge badge-kernel">Kernel Module</span>
-              <span class="badge badge-apt">APT Repo</span>
-            </div>
-          </div>
-          <h3>POOL <span class="card-arrow">&rarr;</span></h3>
-          <p>Protected Orchestrated Overlay Link — secure transport protocol kernel module with mandatory mutual authentication, ChaCha20-Poly1305 encryption, and ML-KEM-768 post-quantum key exchange. Cross-platform: Linux, Windows, macOS.</p>
-          <div class="card-meta-row is-empty" data-card-meta="POOL"></div>
-        </a>
+      <div class="filter-controls" role="region" aria-label="Filter projects">
+        <div class="filter-pills" role="group" aria-label="Category filter">
+          <button class="filter-pill active" type="button" data-filter="all">All Work</button>
+          <button class="filter-pill" type="button" data-filter="kernel">Kernel &amp; Cryptography</button>
+          <button class="filter-pill" type="button" data-filter="go">Go &amp; Libraries</button>
+          <button class="filter-pill" type="button" data-filter="mining">Distributed &amp; Mining</button>
+          <button class="filter-pill" type="button" data-filter="creative">Interactive HTML5</button>
+        </div>
+        <label class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="projectSearch" class="search-input" type="search" placeholder="Filter by protocol, language, or tag...">
+        </label>
+      </div>
 
-        <a class="page-card" href="/uckSMP-hypervisor/" data-repo="uckSMP-hypervisor" data-lang="c" data-tags="kernel systems c apt hypervisor qemu smp">
-          <div class="page-card-top">
-            <div class="icon-box purple" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
+      <div class="bento-grid" id="bentoGrid">
+        <!-- 1. POOL (8-col Hero Bento Card) -->
+        <article id="systems" class="bento-card span-8" data-category="kernel" data-repo="POOL" data-tags="pool kernel module apt repo c ml-kem-768 pqc chacha20 x25519 linux windows macos transport">
+          <div class="card-top">
+            <div class="badge-row">
+              <span class="pill-badge badge-indigo">Kernel Module</span>
+              <span class="pill-badge badge-emerald">APT Repo</span>
+              <span class="pill-badge badge-stone">C</span>
+              <span class="pill-badge badge-cobalt">ML-KEM-768 PQC</span>
             </div>
-            <div class="card-badges">
-              <span class="badge badge-kernel">Kernel Module</span>
-              <span class="badge badge-apt">APT Repo</span>
-            </div>
+            <div class="card-gh-stats" data-card-stats="POOL"></div>
           </div>
-          <h3>UCK SMP Hypervisor <span class="card-arrow">&rarr;</span></h3>
-          <p>Debian APT repository for the UCK SMP hypervisor kernel module &amp; userspace tools. Turns multiple Linux VMs into a single shared-CPU/memory system.</p>
-          <div class="card-meta-row is-empty" data-card-meta="uckSMP-hypervisor"></div>
-        </a>
+          <h3 class="card-title">POOL — Protected Orchestrated Overlay Link</h3>
+          <p class="card-desc">
+            Secure transport protocol kernel module with mandatory mutual authentication, ChaCha20-Poly1305 encryption, X25519 + ML-KEM-768 post-quantum key exchange, TCP&harr;POOL bridge, <code>LD_PRELOAD</code> shim, encrypted vault, and relay network. Cross-platform across Linux, Windows, and macOS.
+          </p>
+          <div class="visual-stage" aria-label="POOL kernel architecture diagram">
+            <svg viewBox="0 0 680 96" role="img" aria-label="Application / Shim to /dev/pool to ChaCha20-Poly1305 + ML-KEM-768 Kernel Transport to Overlay Mesh">
+              <defs>
+                <linearGradient id="poolFlowGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#2563eb" stop-opacity="0.14"/>
+                  <stop offset="50%" stop-color="#4f46e5" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="#059669" stop-opacity="0.14"/>
+                </linearGradient>
+              </defs>
+              <rect x="6" y="14" width="140" height="68" rx="12" fill="#ffffff" stroke="#d1d5db"/>
+              <text x="76" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111318" font-family="Plus Jakarta Sans, sans-serif">Application / Shim</text>
+              <text x="76" y="60" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono, monospace">LD_PRELOAD / CLI</text>
 
-        <a class="page-card" href="https://github.com/amosdavis/addrchain" data-repo="addrchain" data-lang="c" data-tags="kernel systems c blockchain network addressing arp">
-          <div class="page-card-top">
-            <div class="icon-box green" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            </div>
-            <div class="card-badges">
-              <span class="badge badge-kernel">Kernel Module</span>
-            </div>
-          </div>
-          <h3>addrchain <span class="card-arrow">&rarr;</span></h3>
-          <p>Blockchain-based network address management — replaces DHCP with a decentralized, tamper-evident ledger. Ed25519 identity, IPv4/IPv6/POOL 256-bit addressing, ARP guard.</p>
-          <div class="card-meta-row is-empty" data-card-meta="addrchain"></div>
-        </a>
+              <path d="M150 48 L182 48" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3"/>
+              <polygon points="180,43 190,48 180,53" fill="#2563eb"/>
 
-        <a class="page-card" href="https://github.com/amosdavis/pool-go" data-repo="pool-go" data-lang="go" data-tags="systems go library networking pool">
-          <div class="page-card-top">
-            <div class="icon-box" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-            </div>
-            <div class="card-badges">
-              <span class="badge badge-lib">Go Library</span>
-            </div>
-          </div>
-          <h3>pool-go <span class="card-arrow">&rarr;</span></h3>
-          <p>Go client library for the POOL protocol — provides <code>net.Conn</code>/<code>net.Listener</code> API, multi-channel I/O, and session telemetry over <code>/dev/pool</code>.</p>
-          <div class="card-meta-row is-empty" data-card-meta="pool-go"></div>
-        </a>
+              <rect x="194" y="14" width="118" height="68" rx="12" fill="#ffffff" stroke="#93c5fd"/>
+              <text x="253" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8" font-family="JetBrains Mono, monospace">/dev/pool</text>
+              <text x="253" y="60" text-anchor="middle" font-size="10" fill="#6b7280" font-family="Plus Jakarta Sans, sans-serif">ioctl &amp; channels</text>
 
-        <a class="page-card" href="/duck-song/" data-lang="web" data-tags="web games javascript canvas html5">
-          <div class="page-card-top">
-            <div class="icon-box amber" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
-            </div>
-            <div class="card-badges">
-              <span class="badge badge-game">Game</span>
-            </div>
-          </div>
-          <h3>The Duck Song Game <span class="card-arrow">&rarr;</span></h3>
-          <p>Help the duck collect grapes! A multi-level browser game with power-ups, helicopters, and doom suits.</p>
-          <p class="credit">Based on <em>The Duck Song</em> by <span>Bryant Oden</span>, animated by <span>Forrest Whaley</span></p>
-        </a>
+              <path d="M316 48 L348 48" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4 3"/>
+              <polygon points="346,43 356,48 346,53" fill="#4f46e5"/>
 
-        <a class="page-card" href="/scenic-country.html" data-lang="web" data-tags="web games css art animation">
-          <div class="page-card-top">
-            <div class="icon-box rose" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              <rect x="360" y="10" width="176" height="76" rx="12" fill="url(#poolFlowGrad)" stroke="#6366f1"/>
+              <text x="448" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312e81" font-family="Plus Jakarta Sans, sans-serif">Kernel Transport</text>
+              <text x="448" y="53" text-anchor="middle" font-size="9.8" fill="#4338ca" font-family="JetBrains Mono, monospace">ChaCha20-Poly1305</text>
+              <text x="448" y="69" text-anchor="middle" font-size="9.8" fill="#4338ca" font-family="JetBrains Mono, monospace">X25519 + ML-KEM-768</text>
+
+              <path d="M540 48 L572 48" stroke="#059669" stroke-width="2" stroke-dasharray="4 3"/>
+              <polygon points="570,43 580,48 570,53" fill="#059669"/>
+
+              <rect x="584" y="14" width="90" height="68" rx="12" fill="#ffffff" stroke="#6ee7b7"/>
+              <text x="629" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" font-family="Plus Jakarta Sans, sans-serif">Overlay</text>
+              <text x="629" y="60" text-anchor="middle" font-size="10" fill="#6b7280" font-family="Plus Jakarta Sans, sans-serif">Mesh &amp; Relay</text>
+            </svg>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn accent" type="button" data-open-modal="POOL">Quick Start &amp; Architecture</button>
+            <a class="card-btn" href="https://github.com/amosdavis/POOL">GitHub Repository &nearr;</a>
+          </div>
+        </article>
+
+        <!-- 2. UCK SMP Hypervisor (4-col) -->
+        <article class="bento-card" data-category="kernel" data-repo="uckSMP-hypervisor" data-tags="ucksmp hypervisor kernel module apt repo c qemu vm distributed shared memory">
+          <div class="card-top">
+            <div class="badge-row">
+              <span class="pill-badge badge-indigo">Kernel Module</span>
+              <span class="pill-badge badge-emerald">APT Repo</span>
+              <span class="pill-badge badge-stone">C</span>
             </div>
-            <div class="card-badges">
-              <span class="badge badge-art">CSS Art</span>
+            <div class="card-gh-stats" data-card-stats="uckSMP-hypervisor"></div>
+          </div>
+          <h3 class="card-title">UCK SMP Hypervisor</h3>
+          <p class="card-desc">
+            Debian APT repository and kernel module turning multiple Linux QEMU VMs into a single shared-CPU and distributed shared-memory system with transparent fork distribution.
+          </p>
+          <div class="visual-stage" aria-label="Distributed QEMU VM shared memory diagram">
+            <svg viewBox="0 0 320 78" role="img" aria-label="Distributed QEMU VMs unified by uck.ko DSM fabric">
+              <rect x="8" y="10" width="76" height="34" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+              <text x="46" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111318" font-family="JetBrains Mono, monospace">QEMU VM1</text>
+              <rect x="122" y="10" width="76" height="34" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+              <text x="160" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111318" font-family="JetBrains Mono, monospace">QEMU VM2</text>
+              <rect x="236" y="10" width="76" height="34" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+              <text x="274" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111318" font-family="JetBrains Mono, monospace">QEMU VM3</text>
+              <path d="M46 44 L46 56 L274 56 L274 44 M160 44 L160 56" stroke="#4f46e5" stroke-width="1.8" fill="none"/>
+              <rect x="78" y="52" width="164" height="20" rx="10" fill="#eef2ff" stroke="#818cf8"/>
+              <text x="160" y="65.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730a3" font-family="JetBrains Mono, monospace">uck.ko Shared CPU / DSM</text>
+            </svg>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn accent" type="button" data-open-modal="uckSMP-hypervisor">APT &amp; Build Guide</button>
+            <a class="card-btn" href="/uckSMP-hypervisor/">APT Repository Page &rarr;</a>
+            <a class="card-link-plain" href="https://github.com/amosdavis/uckSMP-hypervisor">GitHub &nearr;</a>
+          </div>
+        </article>
+
+        <!-- 3. addrchain (4-col) -->
+        <article class="bento-card" data-category="kernel" data-repo="addrchain" data-tags="addrchain kernel module c ed25519 blockchain ipv4 ipv6 pool arp guard dhcp">
+          <div class="card-top">
+            <div class="badge-row">
+              <span class="pill-badge badge-indigo">Kernel Module</span>
+              <span class="pill-badge badge-stone">C</span>
+              <span class="pill-badge badge-emerald">Ed25519</span>
+            </div>
+            <div class="card-gh-stats" data-card-stats="addrchain"></div>
+          </div>
+          <h3 class="card-title">addrchain</h3>
+          <p class="card-desc">
+            Blockchain-based network address management replacing DHCP with a decentralized, tamper-evident ledger. Ed25519 identity, IPv4/IPv6/POOL 256-bit addressing, ARP guard, and VPN transport.
+          </p>
+          <div class="card-actions">
+            <button class="card-btn accent" type="button" data-open-modal="addrchain">Quick Start</button>
+            <a class="card-btn" href="https://github.com/amosdavis/addrchain">GitHub &nearr;</a>
+          </div>
+        </article>
+
+        <!-- 4. pool-go (4-col) -->
+        <article class="bento-card" data-category="go" data-repo="pool-go" data-tags="pool-go go library net.conn net.listener ioctl /dev/pool telemetry">
+          <div class="card-top">
+            <div class="badge-row">
+              <span class="pill-badge badge-cobalt">Go Library</span>
+              <span class="pill-badge badge-stone">Go</span>
+            </div>
+            <div class="card-gh-stats" data-card-stats="pool-go"></div>
+          </div>
+          <h3 class="card-title">pool-go</h3>
+          <p class="card-desc">
+            Go client library for the POOL protocol providing standard <code>net.Conn</code> and <code>net.Listener</code> interfaces, <code>/dev/pool</code> ioctl wrappers, multi-channel I/O, and live session telemetry.
+          </p>
+          <div class="card-actions">
+            <button class="card-btn accent" type="button" data-open-modal="pool-go">Quick Start</button>
+            <a class="card-btn" href="https://github.com/amosdavis/pool-go">GitHub &nearr;</a>
+          </div>
+        </article>
+
+        <!-- 5. The Duck Song Game (4-col Interactive HTML5) -->
+        <article id="creative" class="bento-card" data-category="creative" data-tags="duck song game html5 canvas javascript levels power-ups helicopters doom suits bryant oden forrest whaley">
+          <div class="card-top">
+            <div class="badge-row">
+              <span class="pill-badge badge-amber">HTML5 Canvas Game</span>
+              <span class="pill-badge badge-stone">Game</span>
             </div>
           </div>
-          <h3>Scenic Country <span class="card-arrow">&rarr;</span></h3>
-          <p>A scenic countryside landscape rendered entirely in CSS — mountains, trees, clouds, and a sunset sky.</p>
-        </a>
+          <div class="mini-duck-banner" aria-hidden="true">
+            <div class="mini-duck-badge-stack">
+              <span class="mini-duck-tag">15 Levels &bull; HTML5 Canvas</span>
+              <span class="mini-duck-tag">Helicopter &bull; Doom Suit</span>
+            </div>
+            <svg width="78" height="72" viewBox="0 0 80 72" fill="none">
+              <circle cx="56" cy="22" r="7" fill="#7e22ce"/>
+              <circle cx="66" cy="24" r="7" fill="#9333ea"/>
+              <circle cx="61" cy="33" r="7" fill="#a855f7"/>
+              <ellipse cx="30" cy="46" rx="18" ry="13" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+              <circle cx="38" cy="28" r="10" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+              <path d="M46 28 L55 30 L46 33 Z" fill="#f97316"/>
+              <circle cx="40" cy="26" r="2" fill="#111318"/>
+            </svg>
+          </div>
+          <h3 class="card-title">The Duck Song Game</h3>
+          <p class="card-desc">
+            Help the duck collect grapes! A multi-level browser platformer with power-ups, helicopters, and doom suits.
+          </p>
+          <p class="card-credit">Based on <em>The Duck Song</em> by <span>Bryant Oden</span>, animated by <span>Forrest Whaley</span></p>
+          <div class="card-actions">
+            <a class="card-btn accent" href="/duck-song/">Play Game &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 6. Scenic Country (4-col Interactive CSS Art) -->
+        <article class="bento-card" data-category="creative" data-tags="scenic country pure css art css3 animations landscape sunset starry night">
+          <div class="card-top">
+            <div class="badge-row">
+              <span class="pill-badge badge-rose">Pure CSS Art</span>
+              <span class="pill-badge badge-stone">CSS3</span>
+            </div>
+          </div>
+          <div class="mini-country" aria-hidden="true">
+            <div class="mini-country-sun"></div>
+            <div class="mini-country-cloud"></div>
+            <div class="mini-country-hill-back"></div>
+            <div class="mini-country-barn"></div>
+            <div class="mini-country-hill-front"></div>
+          </div>
+          <h3 class="card-title">Scenic Country</h3>
+          <p class="card-desc">
+            A scenic countryside landscape rendered entirely in CSS — mountains, trees, clouds, a spinning windmill, and interactive Day, Golden Hour, and Starry Night atmospheres.
+          </p>
+          <div class="card-actions">
+            <a class="card-btn accent" href="/scenic-country.html">View Exhibition &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 7. go-json-library (4-col) -->
+        <article class="bento-card" data-category="go" data-repo="go-json-library" data-tags="go-json-library go rfc 8259 json parser library">
+          <div class="card-top">
+            <div class="badge-row">
+              <span class="pill-badge badge-cobalt">Go</span>
+              <span class="pill-badge badge-stone">RFC 8259</span>
+            </div>
+            <div class="card-gh-stats" data-card-stats="go-json-library"></div>
+          </div>
+          <h3 class="card-title">go-json-library</h3>
+          <p class="card-desc">
+            Native Go JSON parser library built cleanly from the ground up according to the RFC 8259 specification.
+          </p>
+          <div class="card-actions">
+            <button class="card-btn accent" type="button" data-open-modal="go-json-library">Quick Start</button>
+            <a class="card-btn" href="https://github.com/amosdavis/go-json-library">GitHub &nearr;</a>
+          </div>
+        </article>
+
+        <!-- 8. public-mining-golang (4-col) -->
+        <article class="bento-card" data-category="mining" data-repo="public-mining-golang" data-tags="public-mining-golang go docker mvc cryptocurrency mining pool scrypt sha256">
+          <div class="card-top">
+            <div class="badge-row">
+              <span class="pill-badge badge-cobalt">Go</span>
+              <span class="pill-badge badge-stone">Docker / MVC</span>
+            </div>
+            <div class="card-gh-stats" data-card-stats="public-mining-golang"></div>
+          </div>
+          <h3 class="card-title">public-mining-golang</h3>
+          <p class="card-desc">
+            Cryptocurrency mining pool server in Go following MVC architecture with full Scrypt and SHA256 hashing algorithm support.
+          </p>
+          <div class="card-actions">
+            <button class="card-btn accent" type="button" data-open-modal="public-mining-golang">Quick Start</button>
+            <a class="card-btn" href="https://github.com/amosdavis/public-mining-golang">GitHub &nearr;</a>
+          </div>
+        </article>
+
+        <!-- 9. gridspot_litecoin_mining (4-col) -->
+        <article class="bento-card" data-category="mining" data-repo="gridspot_litecoin_mining" data-tags="gridspot litecoin mining shell automation scripts">
+          <div class="card-top">
+            <div class="badge-row">
+              <span class="pill-badge badge-emerald">Shell</span>
+              <span class="pill-badge badge-stone">Automation</span>
+            </div>
+            <div class="card-gh-stats" data-card-stats="gridspot_litecoin_mining"></div>
+          </div>
+          <h3 class="card-title">gridspot_litecoin_mining</h3>
+          <p class="card-desc">
+            Automated Litecoin mining provisioning and configuration scripts tailored for Gridspot compute instances.
+          </p>
+          <div class="card-actions">
+            <button class="card-btn accent" type="button" data-open-modal="gridspot_litecoin_mining">Quick Start</button>
+            <a class="card-btn" href="https://github.com/amosdavis/gridspot_litecoin_mining">GitHub &nearr;</a>
+          </div>
+        </article>
+      </div>
+
+      <div id="emptyState" class="empty-state" role="status">
+        <p>No projects matched your active filter or search query.</p>
+        <button id="resetFiltersBtn" class="card-btn accent" type="button" style="margin-top: 0.85rem;">Show All Work</button>
       </div>
     </section>
 
-    <section id="repositories" class="section-block">
-      <div class="section-header">
-        <div class="section-title-group">
-          <span class="section-prefix">$</span>
-          <h2>Open Source Projects</h2>
-          <span class="count-badge" id="reposCount">7 / 7</span>
-        </div>
-        <button id="toggleAllQuickstarts" class="section-action-btn" type="button">Expand All Quick Starts</button>
-      </div>
-
-      <div class="repos-list" id="reposList">
-        <!-- POOL -->
-        <article class="repo-card" data-repo="POOL" data-lang="c" data-tags="kernel systems c apt pqc crypto networking transport">
-          <div class="repo-header">
-            <div class="repo-title-group">
-              <a class="repo-link" href="https://github.com/amosdavis/POOL">POOL</a>
-              <span class="lang-pill"><span class="lang-dot lang-c"></span><span data-repo-lang="POOL">C</span></span>
-            </div>
-            <div class="repo-metrics" data-repo-metrics="POOL">
-              <span class="metric-pill hidden-metric" data-stars="POOL"></span>
-              <span class="metric-pill hidden-metric" data-forks="POOL"></span>
-              <span class="metric-pill hidden-metric" data-updated="POOL"></span>
-            </div>
+    <!-- Accessible Quick-Start Command Reference -->
+    <section id="quickstarts" class="reference-section" aria-label="Complete Quick-Start Command Reference">
+      <details class="reference-details">
+        <summary class="reference-summary">
+          <div>
+            <span>Complete Quick-Start Command Reference</span>
+            <span class="reference-summary-sub">All 7 open-source installation &amp; usage commands in one view</span>
           </div>
-          <p class="repo-desc">Secure transport protocol — Linux kernel module, Windows service, macOS daemon. ChaCha20-Poly1305, X25519, ML-KEM-768 PQC, TCP↔POOL bridge, LD_PRELOAD shim, encrypted vault, relay network.</p>
-          <details class="quickstart-details">
-            <summary class="quickstart-summary"><span class="quickstart-chevron">&#9654;</span> Quick Start</summary>
-            <div class="quickstart-panel" data-tabs>
-              <div class="term-tabs">
-                <div class="term-tabs-left">
-                  <div class="term-dots" aria-hidden="true"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
-                  <button class="term-tab active" type="button" data-tab-target="pool-apt">APT Install</button>
-                  <button class="term-tab" type="button" data-tab-target="pool-src">Build from Source</button>
-                  <button class="term-tab" type="button" data-tab-target="pool-use">Usage</button>
-                  <button class="term-tab" type="button" data-tab-target="all">All</button>
-                </div>
-              </div>
-              <div class="term-body">
-                <div class="term-pane active" data-tab-pane="pool-apt">
-                  <p class="term-step-note">Install from APT (Debian/Ubuntu):</p>
-                  <div class="code-wrap">
-                    <div class="code-wrap-header"><span>bash</span><button class="copy-btn" type="button">Copy</button></div>
-                    <pre><code>sudo apt update &amp;&amp; sudo apt install pool-dkms pool-tools</code></pre>
-                  </div>
-                </div>
-                <div class="term-pane" data-tab-pane="pool-src">
-                  <p class="term-step-note">Or build from source (Linux 6.1+ kernel headers required):</p>
-                  <div class="code-wrap">
-                    <div class="code-wrap-header"><span>bash</span><button class="copy-btn" type="button">Copy</button></div>
-                    <pre><code>git clone https://github.com/amosdavis/POOL.git
+          <span class="reference-chevron" aria-hidden="true">&#9654;</span>
+        </summary>
+        <div class="reference-body">
+          <div class="ref-item">
+            <div class="ref-item-head">
+              <a href="https://github.com/amosdavis/POOL">POOL</a>
+              <span class="pill-badge badge-stone">C &bull; Kernel</span>
+            </div>
+            <div class="code-card">
+              <div class="code-card-head"><span>APT (Debian / Ubuntu)</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>sudo apt update &amp;&amp; sudo apt install pool-dkms pool-tools</code></pre>
+            </div>
+            <div class="code-card">
+              <div class="code-card-head"><span>Build from Source (Linux 6.1+)</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>git clone https://github.com/amosdavis/POOL.git
 cd POOL/linux
 make -C /lib/modules/$(uname -r)/build M=$(pwd) modules
 make tools
 sudo insmod pool.ko</code></pre>
-                  </div>
-                </div>
-                <div class="term-pane" data-tab-pane="pool-use">
-                  <p class="term-step-note">Start a listener and connect:</p>
-                  <div class="code-wrap">
-                    <div class="code-wrap-header"><span>bash</span><button class="copy-btn" type="button">Copy</button></div>
-                    <pre><code>poolctl listen 9253              # on server
+            </div>
+            <div class="code-card">
+              <div class="code-card-head"><span>Listen &amp; Connect</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>poolctl listen 9253              # on server
 poolctl connect &lt;ip&gt; 9253       # on client
 poolctl send 0 "Hello, POOL"</code></pre>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </details>
-        </article>
-
-        <!-- uckSMP-hypervisor -->
-        <article class="repo-card" data-repo="uckSMP-hypervisor" data-lang="c" data-tags="kernel systems c apt hypervisor qemu smp">
-          <div class="repo-header">
-            <div class="repo-title-group">
-              <a class="repo-link" href="https://github.com/amosdavis/uckSMP-hypervisor">uckSMP-hypervisor</a>
-              <span class="lang-pill"><span class="lang-dot lang-c"></span><span data-repo-lang="uckSMP-hypervisor">C</span></span>
-            </div>
-            <div class="repo-metrics" data-repo-metrics="uckSMP-hypervisor">
-              <span class="metric-pill hidden-metric" data-stars="uckSMP-hypervisor"></span>
-              <span class="metric-pill hidden-metric" data-forks="uckSMP-hypervisor"></span>
-              <span class="metric-pill hidden-metric" data-updated="uckSMP-hypervisor"></span>
             </div>
           </div>
-          <p class="repo-desc">SMP hypervisor kernel module — transparent fork distribution, distributed shared memory, process migration, remote execution across QEMU VMs</p>
-          <details class="quickstart-details">
-            <summary class="quickstart-summary"><span class="quickstart-chevron">&#9654;</span> Quick Start</summary>
-            <div class="quickstart-panel" data-tabs>
-              <div class="term-tabs">
-                <div class="term-tabs-left">
-                  <div class="term-dots" aria-hidden="true"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
-                  <button class="term-tab active" type="button" data-tab-target="uck-apt">APT Install</button>
-                  <button class="term-tab" type="button" data-tab-target="uck-src">Build from Source</button>
-                  <button class="term-tab" type="button" data-tab-target="all">All</button>
-                </div>
-              </div>
-              <div class="term-body">
-                <div class="term-pane active" data-tab-pane="uck-apt">
-                  <p class="term-step-note">Install from APT (Debian/Ubuntu):</p>
-                  <div class="code-wrap">
-                    <div class="code-wrap-header"><span>bash</span><button class="copy-btn" type="button">Copy</button></div>
-                    <pre><code>curl -fsSL https://amosdavis.github.io/uckSMP-hypervisor/gpg.key \
+
+          <div class="ref-item">
+            <div class="ref-item-head">
+              <a href="https://github.com/amosdavis/uckSMP-hypervisor">uckSMP-hypervisor</a>
+              <span class="pill-badge badge-stone">C &bull; Kernel</span>
+            </div>
+            <div class="code-card">
+              <div class="code-card-head"><span>APT (Debian / Ubuntu)</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>curl -fsSL https://amosdavis.github.io/uckSMP-hypervisor/gpg.key \
   | sudo gpg --dearmor -o /usr/share/keyrings/ucksmp.gpg
 
 echo "deb [signed-by=/usr/share/keyrings/ucksmp.gpg] \
@@ -1428,258 +1572,105 @@ echo "deb [signed-by=/usr/share/keyrings/ucksmp.gpg] \
   | sudo tee /etc/apt/sources.list.d/ucksmp.list
 
 sudo apt update &amp;&amp; sudo apt install ucksmp-dkms ucksmp-tools</code></pre>
-                  </div>
-                </div>
-                <div class="term-pane" data-tab-pane="uck-src">
-                  <p class="term-step-note">Or build from source:</p>
-                  <div class="code-wrap">
-                    <div class="code-wrap-header"><span>bash</span><button class="copy-btn" type="button">Copy</button></div>
-                    <pre><code>git clone https://github.com/amosdavis/uckSMP-hypervisor.git
+            </div>
+            <div class="code-card">
+              <div class="code-card-head"><span>Build from Source</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>git clone https://github.com/amosdavis/uckSMP-hypervisor.git
 cd uckSMP-hypervisor &amp;&amp; make
 sudo insmod uck.ko
 uckctl status</code></pre>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </details>
-        </article>
-
-        <!-- pool-go -->
-        <article class="repo-card" data-repo="pool-go" data-lang="go" data-tags="systems go library networking pool">
-          <div class="repo-header">
-            <div class="repo-title-group">
-              <a class="repo-link" href="https://github.com/amosdavis/pool-go">pool-go</a>
-              <span class="lang-pill"><span class="lang-dot lang-go"></span><span data-repo-lang="pool-go">Go</span></span>
-            </div>
-            <div class="repo-metrics" data-repo-metrics="pool-go">
-              <span class="metric-pill hidden-metric" data-stars="pool-go"></span>
-              <span class="metric-pill hidden-metric" data-forks="pool-go"></span>
-              <span class="metric-pill hidden-metric" data-updated="pool-go"></span>
             </div>
           </div>
-          <p class="repo-desc">Go client library for POOL — net.Conn/net.Listener API, ioctl wrapper for /dev/pool, multi-channel I/O, session telemetry</p>
-          <details class="quickstart-details">
-            <summary class="quickstart-summary"><span class="quickstart-chevron">&#9654;</span> Quick Start</summary>
-            <div class="quickstart-panel" data-tabs>
-              <div class="term-tabs">
-                <div class="term-tabs-left">
-                  <div class="term-dots" aria-hidden="true"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
-                  <button class="term-tab active" type="button" data-tab-target="pgo-install">Install</button>
-                  <button class="term-tab" type="button" data-tab-target="pgo-server">Echo Server</button>
-                  <button class="term-tab" type="button" data-tab-target="pgo-client">Client</button>
-                  <button class="term-tab" type="button" data-tab-target="all">All</button>
-                </div>
-              </div>
-              <div class="term-body">
-                <div class="term-pane active" data-tab-pane="pgo-install">
-                  <p class="term-step-note">Requires pool.ko loaded and /dev/pool accessible:</p>
-                  <div class="code-wrap">
-                    <div class="code-wrap-header"><span>bash</span><button class="copy-btn" type="button">Copy</button></div>
-                    <pre><code>go get github.com/amosdavis/pool-go</code></pre>
-                  </div>
-                </div>
-                <div class="term-pane" data-tab-pane="pgo-server">
-                  <p class="term-step-note">Echo server example:</p>
-                  <div class="code-wrap">
-                    <div class="code-wrap-header"><span>go</span><button class="copy-btn" type="button">Copy</button></div>
-                    <pre><code>ln, _ := pool.Listen("pool", ":9253")
+
+          <div class="ref-item">
+            <div class="ref-item-head">
+              <a href="https://github.com/amosdavis/pool-go">pool-go</a>
+              <span class="pill-badge badge-stone">Go</span>
+            </div>
+            <div class="code-card">
+              <div class="code-card-head"><span>Install (requires /dev/pool)</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>go get github.com/amosdavis/pool-go</code></pre>
+            </div>
+            <div class="code-card">
+              <div class="code-card-head"><span>Echo Server</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>ln, _ := pool.Listen("pool", ":9253")
 conn, _ := ln.Accept()
 io.Copy(conn, conn) // echo back</code></pre>
-                  </div>
-                </div>
-                <div class="term-pane" data-tab-pane="pgo-client">
-                  <p class="term-step-note">Client example:</p>
-                  <div class="code-wrap">
-                    <div class="code-wrap-header"><span>go</span><button class="copy-btn" type="button">Copy</button></div>
-                    <pre><code>conn, _ := pool.Dial("pool", "10.0.0.1:9253")
+            </div>
+            <div class="code-card">
+              <div class="code-card-head"><span>Client</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>conn, _ := pool.Dial("pool", "10.0.0.1:9253")
 conn.Write([]byte("hello POOL"))
 n, _ := conn.Read(buf)</code></pre>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </details>
-        </article>
-
-        <!-- addrchain -->
-        <article class="repo-card" data-repo="addrchain" data-lang="c" data-tags="kernel systems c blockchain network addressing arp">
-          <div class="repo-header">
-            <div class="repo-title-group">
-              <a class="repo-link" href="https://github.com/amosdavis/addrchain">addrchain</a>
-              <span class="lang-pill"><span class="lang-dot lang-c"></span><span data-repo-lang="addrchain">C</span></span>
-            </div>
-            <div class="repo-metrics" data-repo-metrics="addrchain">
-              <span class="metric-pill hidden-metric" data-stars="addrchain"></span>
-              <span class="metric-pill hidden-metric" data-forks="addrchain"></span>
-              <span class="metric-pill hidden-metric" data-updated="addrchain"></span>
             </div>
           </div>
-          <p class="repo-desc">Blockchain-based network addressing — replaces DHCP with decentralized ledger. Ed25519 identity, IPv4/IPv6/POOL 256-bit addresses, ARP guard, VPN transport</p>
-          <details class="quickstart-details">
-            <summary class="quickstart-summary"><span class="quickstart-chevron">&#9654;</span> Quick Start</summary>
-            <div class="quickstart-panel" data-tabs>
-              <div class="term-tabs">
-                <div class="term-tabs-left">
-                  <div class="term-dots" aria-hidden="true"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
-                  <button class="term-tab active" type="button" data-tab-target="ac-build">Build Module</button>
-                  <button class="term-tab" type="button" data-tab-target="ac-claim">Claim Address</button>
-                  <button class="term-tab" type="button" data-tab-target="all">All</button>
-                </div>
-              </div>
-              <div class="term-body">
-                <div class="term-pane active" data-tab-pane="ac-build">
-                  <p class="term-step-note">Build kernel module + daemon (Linux 5.15+):</p>
-                  <div class="code-wrap">
-                    <div class="code-wrap-header"><span>bash</span><button class="copy-btn" type="button">Copy</button></div>
-                    <pre><code>git clone https://github.com/amosdavis/addrchain.git
+
+          <div class="ref-item">
+            <div class="ref-item-head">
+              <a href="https://github.com/amosdavis/addrchain">addrchain</a>
+              <span class="pill-badge badge-stone">C &bull; Kernel</span>
+            </div>
+            <div class="code-card">
+              <div class="code-card-head"><span>Build Kernel Module + Daemon (Linux 5.15+)</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>git clone https://github.com/amosdavis/addrchain.git
 cd addrchain &amp;&amp; make
 sudo insmod addrchain.ko</code></pre>
-                  </div>
-                </div>
-                <div class="term-pane" data-tab-pane="ac-claim">
-                  <p class="term-step-note">Claim an address:</p>
-                  <div class="code-wrap">
-                    <div class="code-wrap-header"><span>bash</span><button class="copy-btn" type="button">Copy</button></div>
-                    <pre><code>addrctl claim 192.168.1.100
+            </div>
+            <div class="code-card">
+              <div class="code-card-head"><span>Claim Address</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>addrctl claim 192.168.1.100
 addrctl claim fe80::1
 addrctl status</code></pre>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </details>
-        </article>
-
-        <!-- go-json-library -->
-        <article class="repo-card" data-repo="go-json-library" data-lang="go" data-tags="go library json rfc8259 parser">
-          <div class="repo-header">
-            <div class="repo-title-group">
-              <a class="repo-link" href="https://github.com/amosdavis/go-json-library">go-json-library</a>
-              <span class="lang-pill"><span class="lang-dot lang-go"></span><span data-repo-lang="go-json-library">Go</span></span>
-            </div>
-            <div class="repo-metrics" data-repo-metrics="go-json-library">
-              <span class="metric-pill hidden-metric" data-stars="go-json-library"></span>
-              <span class="metric-pill hidden-metric" data-forks="go-json-library"></span>
-              <span class="metric-pill hidden-metric" data-updated="go-json-library"></span>
             </div>
           </div>
-          <p class="repo-desc">Native Go JSON parser library based on RFC 8259</p>
-          <details class="quickstart-details">
-            <summary class="quickstart-summary"><span class="quickstart-chevron">&#9654;</span> Quick Start</summary>
-            <div class="quickstart-panel" data-tabs>
-              <div class="term-tabs">
-                <div class="term-tabs-left">
-                  <div class="term-dots" aria-hidden="true"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
-                  <button class="term-tab active" type="button" data-tab-target="gjl-install">Install</button>
-                </div>
-              </div>
-              <div class="term-body">
-                <div class="term-pane active" data-tab-pane="gjl-install">
-                  <div class="code-wrap">
-                    <div class="code-wrap-header"><span>bash</span><button class="copy-btn" type="button">Copy</button></div>
-                    <pre><code>go get github.com/amosdavis/go-json-library</code></pre>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </details>
-        </article>
 
-        <!-- public-mining-golang -->
-        <article class="repo-card" data-repo="public-mining-golang" data-lang="go" data-tags="go mining pool scrypt sha256 docker">
-          <div class="repo-header">
-            <div class="repo-title-group">
-              <a class="repo-link" href="https://github.com/amosdavis/public-mining-golang">public-mining-golang</a>
-              <span class="lang-pill"><span class="lang-dot lang-go"></span><span data-repo-lang="public-mining-golang">Go</span></span>
+          <div class="ref-item">
+            <div class="ref-item-head">
+              <a href="https://github.com/amosdavis/go-json-library">go-json-library</a>
+              <span class="pill-badge badge-stone">Go</span>
             </div>
-            <div class="repo-metrics" data-repo-metrics="public-mining-golang">
-              <span class="metric-pill hidden-metric" data-stars="public-mining-golang"></span>
-              <span class="metric-pill hidden-metric" data-forks="public-mining-golang"></span>
-              <span class="metric-pill hidden-metric" data-updated="public-mining-golang"></span>
+            <div class="code-card">
+              <div class="code-card-head"><span>Install</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>go get github.com/amosdavis/go-json-library</code></pre>
             </div>
           </div>
-          <p class="repo-desc">Cryptocurrency mining pool in Go with MVC architecture — Scrypt/SHA256 support</p>
-          <details class="quickstart-details">
-            <summary class="quickstart-summary"><span class="quickstart-chevron">&#9654;</span> Quick Start</summary>
-            <div class="quickstart-panel" data-tabs>
-              <div class="term-tabs">
-                <div class="term-tabs-left">
-                  <div class="term-dots" aria-hidden="true"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
-                  <button class="term-tab active" type="button" data-tab-target="pmg-docker">Docker</button>
-                  <button class="term-tab" type="button" data-tab-target="pmg-manual">Manual Build</button>
-                  <button class="term-tab" type="button" data-tab-target="all">All</button>
-                </div>
-              </div>
-              <div class="term-body">
-                <div class="term-pane active" data-tab-pane="pmg-docker">
-                  <p class="term-step-note">Using Docker (recommended):</p>
-                  <div class="code-wrap">
-                    <div class="code-wrap-header"><span>bash</span><button class="copy-btn" type="button">Copy</button></div>
-                    <pre><code>git clone https://github.com/amosdavis/public-mining-golang.git
+
+          <div class="ref-item">
+            <div class="ref-item-head">
+              <a href="https://github.com/amosdavis/public-mining-golang">public-mining-golang</a>
+              <span class="pill-badge badge-stone">Go</span>
+            </div>
+            <div class="code-card">
+              <div class="code-card-head"><span>Docker (recommended)</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>git clone https://github.com/amosdavis/public-mining-golang.git
 cd public-mining-golang
 cp .env.example .env   # edit with your settings
 docker-compose up -d</code></pre>
-                  </div>
-                </div>
-                <div class="term-pane" data-tab-pane="pmg-manual">
-                  <p class="term-step-note">Manual install (requires Go 1.22+, MySQL 8.0+):</p>
-                  <div class="code-wrap">
-                    <div class="code-wrap-header"><span>bash</span><button class="copy-btn" type="button">Copy</button></div>
-                    <pre><code>go mod tidy &amp;&amp; go build -o poolserver ./cmd/poolserver
+            </div>
+            <div class="code-card">
+              <div class="code-card-head"><span>Manual Build (Go 1.22+, MySQL 8.0+)</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>go mod tidy &amp;&amp; go build -o poolserver ./cmd/poolserver
 cp configs/config.json.example configs/config.json
 ./poolserver</code></pre>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </details>
-        </article>
-
-        <!-- gridspot_litecoin_mining -->
-        <article class="repo-card" data-repo="gridspot_litecoin_mining" data-lang="shell" data-tags="shell mining litecoin script">
-          <div class="repo-header">
-            <div class="repo-title-group">
-              <a class="repo-link" href="https://github.com/amosdavis/gridspot_litecoin_mining">gridspot_litecoin_mining</a>
-              <span class="lang-pill"><span class="lang-dot lang-shell"></span><span data-repo-lang="gridspot_litecoin_mining">Shell</span></span>
-            </div>
-            <div class="repo-metrics" data-repo-metrics="gridspot_litecoin_mining">
-              <span class="metric-pill hidden-metric" data-stars="gridspot_litecoin_mining"></span>
-              <span class="metric-pill hidden-metric" data-forks="gridspot_litecoin_mining"></span>
-              <span class="metric-pill hidden-metric" data-updated="gridspot_litecoin_mining"></span>
             </div>
           </div>
-          <p class="repo-desc">Litecoin mining setup for Gridspot computing instances</p>
-          <details class="quickstart-details">
-            <summary class="quickstart-summary"><span class="quickstart-chevron">&#9654;</span> Quick Start</summary>
-            <div class="quickstart-panel" data-tabs>
-              <div class="term-tabs">
-                <div class="term-tabs-left">
-                  <div class="term-dots" aria-hidden="true"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
-                  <button class="term-tab active" type="button" data-tab-target="glm-setup">Setup</button>
-                </div>
-              </div>
-              <div class="term-body">
-                <div class="term-pane active" data-tab-pane="glm-setup">
-                  <div class="code-wrap">
-                    <div class="code-wrap-header"><span>bash</span><button class="copy-btn" type="button">Copy</button></div>
-                    <pre><code>git clone https://github.com/amosdavis/gridspot_litecoin_mining.git
+
+          <div class="ref-item">
+            <div class="ref-item-head">
+              <a href="https://github.com/amosdavis/gridspot_litecoin_mining">gridspot_litecoin_mining</a>
+              <span class="pill-badge badge-stone">Shell</span>
+            </div>
+            <div class="code-card">
+              <div class="code-card-head"><span>Setup</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>git clone https://github.com/amosdavis/gridspot_litecoin_mining.git
 cd gridspot_litecoin_mining
 # Add your Gridspot API key to get_gridspot.py
 # Add your litecoind credentials to gridspot_configure.sh
 ./gridspot_configure.sh</code></pre>
-                  </div>
-                </div>
-              </div>
             </div>
-          </details>
-        </article>
-      </div>
-
-      <div id="emptyState" class="empty-state" role="status">
-        <p>No projects or pages matched your current filter.</p>
-        <button id="resetFiltersBtn" class="section-action-btn" type="button">Reset filters</button>
-      </div>
+          </div>
+        </div>
+      </details>
     </section>
   </main>
 
@@ -1688,96 +1679,227 @@ cd gridspot_litecoin_mining
       <div>
         <a href="https://github.com/amosdavis">github.com/amosdavis</a> &middot; Hosted on GitHub Pages
       </div>
-      <div class="mono">~/amosdavis</div>
+      <div>Amos Davis &mdash; Crafted in HTML5, CSS3 &amp; Canvas</div>
     </div>
   </footer>
+
+  <!-- Native HTML5 <dialog> Architecture & Quick-Start Modal -->
+  <dialog id="projectModal" aria-labelledby="modalTitle">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div>
+          <div class="badge-row" id="modalBadges" style="margin-bottom: 0.45rem;"></div>
+          <h2 id="modalTitle" class="modal-title"></h2>
+        </div>
+        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalDesc" class="card-desc"></p>
+        <div id="modalDiagram" class="visual-stage"></div>
+        <div class="modal-tabs" id="modalTabs" role="tablist"></div>
+        <div id="modalCodeContainer"></div>
+      </div>
+      <div class="modal-footer">
+        <div id="modalStats" class="card-gh-stats"></div>
+        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+          <a id="modalExtraLink" class="card-btn" href="#" style="display: none;"></a>
+          <a id="modalRepoLink" class="btn-editorial primary" style="padding: 0.48rem 1rem; font-size: 0.82rem;" href="#">Open on GitHub &nearr;</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <script>
     (function () {
       'use strict';
 
-      // 1. Theme Toggle
-      var themeToggle = document.getElementById('themeToggle');
-      var themeIcon = document.getElementById('themeIcon');
-      var themeLabel = document.getElementById('themeLabel');
+      // 1. Interactive HTML5 <canvas> Hero Architectural Wave + Mouse-Reactive Constellation
+      var canvas = document.getElementById('heroCanvas');
+      if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var width = 0;
+        var height = 0;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var particles = [];
+        var mouse = { x: -9999, y: -9999, active: false };
+        var time = 0;
 
-      function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        try {
-          localStorage.setItem('amosdavis-theme', theme);
-        } catch (e) {}
-        if (theme === 'light') {
-          themeIcon.textContent = '\u263E';
-          themeLabel.textContent = 'Dark';
-          themeToggle.setAttribute('aria-pressed', 'true');
-        } else {
-          themeIcon.textContent = '\u2600';
-          themeLabel.textContent = 'Light';
-          themeToggle.setAttribute('aria-pressed', 'false');
+        function initParticles() {
+          particles = [];
+          var count = Math.min(48, Math.max(20, Math.floor((width * height) / 22000)));
+          for (var i = 0; i < count; i++) {
+            particles.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: (Math.random() - 0.5) * 0.38,
+              vy: (Math.random() - 0.5) * 0.38,
+              r: 1.5 + Math.random() * 2.2,
+              hue: i % 3 === 0 ? 'rgba(37, 99, 235, 0.38)' : (i % 3 === 1 ? 'rgba(79, 70, 229, 0.30)' : 'rgba(217, 119, 6, 0.28)')
+            });
+          }
         }
+
+        function resizeHeroCanvas() {
+          var rect = canvas.parentElement.getBoundingClientRect();
+          width = rect.width;
+          height = rect.height;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          initParticles();
+        }
+
+        function drawWave(yOffset, amplitude, freq, speed, strokeStyle) {
+          ctx.beginPath();
+          for (var x = 0; x <= width; x += 14) {
+            var y = yOffset +
+              Math.sin(x * freq + time * speed) * amplitude +
+              Math.cos(x * freq * 0.5 - time * speed * 0.7) * (amplitude * 0.45);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = strokeStyle;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+
+        function renderHeroFrame() {
+          ctx.clearRect(0, 0, width, height);
+
+          // Flowing multi-layered architectural light waves
+          drawWave(height * 0.32, 26, 0.0045, 0.015, 'rgba(37, 99, 235, 0.14)');
+          drawWave(height * 0.54, 34, 0.0036, -0.012, 'rgba(79, 70, 229, 0.11)');
+          drawWave(height * 0.74, 22, 0.0052, 0.018, 'rgba(217, 119, 6, 0.11)');
+
+          // Particle network
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            if (!reducedMotion) {
+              p.x += p.vx;
+              p.y += p.vy;
+              if (p.x < 0 || p.x > width) p.vx *= -1;
+              if (p.y < 0 || p.y > height) p.vy *= -1;
+
+              if (mouse.active) {
+                var dx = mouse.x - p.x;
+                var dy = mouse.y - p.y;
+                var dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist > 0 && dist < 160) {
+                  p.x += dx * 0.008;
+                  p.y += dy * 0.008;
+                }
+              }
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.hue;
+            ctx.fill();
+
+            for (var j = i + 1; j < particles.length; j++) {
+              var q = particles[j];
+              var lx = p.x - q.x;
+              var ly = p.y - q.y;
+              var ldist = Math.sqrt(lx * lx + ly * ly);
+              if (ldist < 125) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.strokeStyle = 'rgba(37, 99, 235, ' + ((1 - ldist / 125) * 0.13).toFixed(3) + ')';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+
+            if (mouse.active) {
+              var mx = p.x - mouse.x;
+              var my = p.y - mouse.y;
+              var mdist = Math.sqrt(mx * mx + my * my);
+              if (mdist < 165) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(mouse.x, mouse.y);
+                ctx.strokeStyle = 'rgba(79, 70, 229, ' + ((1 - mdist / 165) * 0.22).toFixed(3) + ')';
+                ctx.lineWidth = 1.1;
+                ctx.stroke();
+              }
+            }
+          }
+
+          if (!reducedMotion) {
+            time += 1;
+            requestAnimationFrame(renderHeroFrame);
+          }
+        }
+
+        resizeHeroCanvas();
+        renderHeroFrame();
+        window.addEventListener('resize', resizeHeroCanvas);
+
+        var heroStage = canvas.parentElement;
+        heroStage.addEventListener('pointermove', function (e) {
+          var rect = heroStage.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
+          mouse.active = true;
+        });
+        heroStage.addEventListener('pointerleave', function () {
+          mouse.active = false;
+        });
       }
 
-      var currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-      applyTheme(currentTheme);
+      // 2. Bento Card 3D Perspective Tilt & Dynamic Cursor Spotlight
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.bento-card'));
+      var allowTilt = window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.matchMedia('(hover: hover)').matches;
 
-      themeToggle.addEventListener('click', function () {
-        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        applyTheme(next);
+      cards.forEach(function (card) {
+        if (!allowTilt) return;
+        card.addEventListener('pointermove', function (e) {
+          var rect = card.getBoundingClientRect();
+          var x = e.clientX - rect.left;
+          var y = e.clientY - rect.top;
+          var px = (x / rect.width) * 100;
+          var py = (y / rect.height) * 100;
+          var tiltY = ((x / rect.width) - 0.5) * 4.5;
+          var tiltX = (0.5 - (y / rect.height)) * 4.5;
+          card.style.setProperty('--spot-x', px.toFixed(1) + '%');
+          card.style.setProperty('--spot-y', py.toFixed(1) + '%');
+          card.style.setProperty('--tilt-x', tiltX.toFixed(2) + 'deg');
+          card.style.setProperty('--tilt-y', tiltY.toFixed(2) + 'deg');
+        });
+        card.addEventListener('pointerleave', function () {
+          card.style.setProperty('--tilt-x', '0deg');
+          card.style.setProperty('--tilt-y', '0deg');
+        });
       });
 
-      // 2. Category & Search Filtering
+      // 3. Category Filtering & Live Search
       var filterPills = document.querySelectorAll('.filter-pill');
       var searchInput = document.getElementById('projectSearch');
-      var pageCards = Array.prototype.slice.call(document.querySelectorAll('.page-card'));
-      var repoCards = Array.prototype.slice.call(document.querySelectorAll('.repo-card'));
-      var featuredCount = document.getElementById('featuredCount');
-      var reposCount = document.getElementById('reposCount');
-      var featuredSection = document.getElementById('featured');
+      var resultsCount = document.getElementById('resultsCount');
       var emptyState = document.getElementById('emptyState');
       var resetFiltersBtn = document.getElementById('resetFiltersBtn');
       var activeFilter = 'all';
 
-      function matchesItem(el, filter, query) {
-        var tags = (el.getAttribute('data-tags') || '').toLowerCase();
-        var lang = (el.getAttribute('data-lang') || '').toLowerCase();
-        var text = (el.textContent || '').toLowerCase();
-
-        var filterOk = true;
-        if (filter !== 'all') {
-          if (filter === 'kernel') {
-            filterOk = tags.indexOf('kernel') !== -1 || tags.indexOf('systems') !== -1;
-          } else if (filter === 'web') {
-            filterOk = lang === 'web' || tags.indexOf('web') !== -1 || tags.indexOf('games') !== -1;
-          } else {
-            filterOk = lang === filter;
-          }
-        }
-
-        var queryOk = !query || text.indexOf(query) !== -1 || tags.indexOf(query) !== -1 || lang.indexOf(query) !== -1;
-        return filterOk && queryOk;
-      }
-
-      function applyFilters() {
+      function applyFilter() {
         var query = (searchInput.value || '').trim().toLowerCase();
-        var visibleFeatured = 0;
-        var visibleRepos = 0;
+        var shown = 0;
 
-        pageCards.forEach(function (card) {
-          var show = matchesItem(card, activeFilter, query);
-          card.classList.toggle('is-filtered-out', !show);
-          if (show) visibleFeatured++;
+        cards.forEach(function (card) {
+          var cat = card.getAttribute('data-category') || '';
+          var tags = (card.getAttribute('data-tags') || '').toLowerCase();
+          var text = (card.textContent || '').toLowerCase();
+          var catMatch = activeFilter === 'all' || cat === activeFilter;
+          var qMatch = !query || text.indexOf(query) !== -1 || tags.indexOf(query) !== -1;
+          var visible = catMatch && qMatch;
+          card.classList.toggle('is-hidden', !visible);
+          if (visible) shown++;
         });
 
-        repoCards.forEach(function (card) {
-          var show = matchesItem(card, activeFilter, query);
-          card.classList.toggle('is-filtered-out', !show);
-          if (show) visibleRepos++;
-        });
-
-        featuredCount.textContent = visibleFeatured + ' / ' + pageCards.length;
-        reposCount.textContent = visibleRepos + ' / ' + repoCards.length;
-        featuredSection.classList.toggle('is-filtered-out', visibleFeatured === 0 && visibleRepos > 0);
-        emptyState.classList.toggle('visible', visibleFeatured === 0 && visibleRepos === 0);
+        resultsCount.textContent = shown + (shown === 1 ? ' item shown' : ' items shown');
+        emptyState.classList.toggle('visible', shown === 0);
       }
 
       filterPills.forEach(function (pill) {
@@ -1785,11 +1907,11 @@ cd gridspot_litecoin_mining
           filterPills.forEach(function (p) { p.classList.remove('active'); });
           pill.classList.add('active');
           activeFilter = pill.getAttribute('data-filter') || 'all';
-          applyFilters();
+          applyFilter();
         });
       });
 
-      searchInput.addEventListener('input', applyFilters);
+      searchInput.addEventListener('input', applyFilter);
 
       resetFiltersBtn.addEventListener('click', function () {
         searchInput.value = '';
@@ -1797,65 +1919,186 @@ cd gridspot_litecoin_mining
         filterPills.forEach(function (p) {
           p.classList.toggle('active', p.getAttribute('data-filter') === 'all');
         });
-        applyFilters();
+        applyFilter();
       });
 
-      document.addEventListener('keydown', function (e) {
-        if (e.key === '/' && document.activeElement !== searchInput && !/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) {
-          e.preventDefault();
-          searchInput.focus();
-        } else if (e.key === 'Escape' && document.activeElement === searchInput) {
-          if (searchInput.value) {
-            searchInput.value = '';
-            applyFilters();
-          } else {
-            searchInput.blur();
-          }
+      // 4. Native HTML5 <dialog> Quick-Start & Architecture Modal
+      var PROJECT_DATA = {
+        'POOL': {
+          title: 'POOL — Protected Orchestrated Overlay Link',
+          badges: [
+            { text: 'Kernel Module', cls: 'badge-indigo' },
+            { text: 'APT Repo', cls: 'badge-emerald' },
+            { text: 'C', cls: 'badge-stone' },
+            { text: 'ML-KEM-768 PQC', cls: 'badge-cobalt' }
+          ],
+          desc: 'Secure transport protocol kernel module with mandatory mutual authentication, ChaCha20-Poly1305 encryption, and ML-KEM-768 post-quantum key exchange across Linux, Windows, and macOS.',
+          repoUrl: 'https://github.com/amosdavis/POOL',
+          diagram: '<svg viewBox="0 0 640 90"><rect x="8" y="14" width="130" height="62" rx="10" fill="#ffffff" stroke="#d1d5db"/><text x="73" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#111318">Userspace / Shim</text><text x="73" y="57" text-anchor="middle" font-size="9.5" fill="#6b7280">poolctl / LD_PRELOAD</text><path d="M140 45 L176 45" stroke="#2563eb" stroke-width="2"/><polygon points="174,40 184,45 174,50" fill="#2563eb"/><rect x="186" y="14" width="110" height="62" rx="10" fill="#eff6ff" stroke="#93c5fd"/><text x="241" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">/dev/pool</text><text x="241" y="57" text-anchor="middle" font-size="9.5" fill="#4b5563">ioctl interface</text><path d="M298 45 L334 45" stroke="#4f46e5" stroke-width="2"/><polygon points="332,40 342,45 332,50" fill="#4f46e5"/><rect x="344" y="10" width="170" height="70" rx="10" fill="#eef2ff" stroke="#818cf8"/><text x="429" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">pool.ko Crypto Engine</text><text x="429" y="51" text-anchor="middle" font-size="9.5" fill="#4338ca">ChaCha20-Poly1305 + X25519</text><text x="429" y="66" text-anchor="middle" font-size="9.5" fill="#4338ca">ML-KEM-768 Handshake</text><path d="M516 45 L546 45" stroke="#059669" stroke-width="2"/><polygon points="544,40 554,45 544,50" fill="#059669"/><rect x="556" y="14" width="76" height="62" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/><text x="594" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">Mesh</text></svg>',
+          tabs: [
+            {
+              label: 'APT Install',
+              note: 'Install from APT (Debian/Ubuntu):',
+              code: 'sudo apt update && sudo apt install pool-dkms pool-tools'
+            },
+            {
+              label: 'Build from Source',
+              note: 'Or build from source (Linux 6.1+ kernel headers required):',
+              code: 'git clone https://github.com/amosdavis/POOL.git\ncd POOL/linux\nmake -C /lib/modules/$(uname -r)/build M=$(pwd) modules\nmake tools\nsudo insmod pool.ko'
+            },
+            {
+              label: 'Usage',
+              note: 'Start a listener and connect:',
+              code: 'poolctl listen 9253              # on server\npoolctl connect <ip> 9253       # on client\npoolctl send 0 "Hello, POOL"'
+            }
+          ]
+        },
+        'uckSMP-hypervisor': {
+          title: 'UCK SMP Hypervisor',
+          badges: [
+            { text: 'Kernel Module', cls: 'badge-indigo' },
+            { text: 'APT Repo', cls: 'badge-emerald' },
+            { text: 'C', cls: 'badge-stone' }
+          ],
+          desc: 'SMP hypervisor kernel module & Debian APT repository — transparent fork distribution, distributed shared memory, process migration, and remote execution across QEMU VMs.',
+          repoUrl: 'https://github.com/amosdavis/uckSMP-hypervisor',
+          extraUrl: '/uckSMP-hypervisor/',
+          extraLabel: 'Open APT Repository Page →',
+          diagram: '<svg viewBox="0 0 640 86"><rect x="18" y="10" width="160" height="36" rx="9" fill="#ffffff" stroke="#d1d5db"/><text x="98" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#111318">Guest Node A (QEMU)</text><rect x="240" y="10" width="160" height="36" rx="9" fill="#ffffff" stroke="#d1d5db"/><text x="320" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#111318">Guest Node B (QEMU)</text><rect x="462" y="10" width="160" height="36" rx="9" fill="#ffffff" stroke="#d1d5db"/><text x="542" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#111318">Guest Node C (QEMU)</text><path d="M98 46 L98 58 L542 58 L542 46 M320 46 L320 58" stroke="#4f46e5" stroke-width="2" fill="none"/><rect x="160" y="52" width="320" height="26" rx="13" fill="#eef2ff" stroke="#818cf8"/><text x="320" y="69" text-anchor="middle" font-size="10.5" font-weight="700" fill="#312e81">uck.ko — Unified Distributed Shared Memory &amp; Fork Fabric</text></svg>',
+          tabs: [
+            {
+              label: 'APT Install',
+              note: 'Install from APT (Debian/Ubuntu):',
+              code: 'curl -fsSL https://amosdavis.github.io/uckSMP-hypervisor/gpg.key \\\n  | sudo gpg --dearmor -o /usr/share/keyrings/ucksmp.gpg\n\necho "deb [signed-by=/usr/share/keyrings/ucksmp.gpg] \\\n  https://amosdavis.github.io/uckSMP-hypervisor stable main" \\\n  | sudo tee /etc/apt/sources.list.d/ucksmp.list\n\nsudo apt update && sudo apt install ucksmp-dkms ucksmp-tools'
+            },
+            {
+              label: 'Build from Source',
+              note: 'Or build from source:',
+              code: 'git clone https://github.com/amosdavis/uckSMP-hypervisor.git\ncd uckSMP-hypervisor && make\nsudo insmod uck.ko\nuckctl status'
+            }
+          ]
+        },
+        'addrchain': {
+          title: 'addrchain',
+          badges: [
+            { text: 'Kernel Module', cls: 'badge-indigo' },
+            { text: 'C', cls: 'badge-stone' },
+            { text: 'Ed25519', cls: 'badge-emerald' }
+          ],
+          desc: 'Blockchain-based network addressing — replaces DHCP with a decentralized, tamper-evident ledger featuring Ed25519 identity, IPv4/IPv6/POOL 256-bit addresses, ARP guard, and VPN transport.',
+          repoUrl: 'https://github.com/amosdavis/addrchain',
+          diagram: '<svg viewBox="0 0 640 84"><rect x="14" y="14" width="136" height="56" rx="10" fill="#ffffff" stroke="#d1d5db"/><text x="82" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#111318">Ed25519 Keypair</text><text x="82" y="55" text-anchor="middle" font-size="9.5" fill="#6b7280">Host Identity</text><path d="M154 42 L192 42" stroke="#059669" stroke-width="2"/><polygon points="190,37 200,42 190,47" fill="#059669"/><rect x="204" y="14" width="214" height="56" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/><text x="311" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">addrchain.ko Ledger</text><text x="311" y="55" text-anchor="middle" font-size="9.5" fill="#065f46">IPv4 / IPv6 / POOL 256-bit</text><path d="M422 42 L460 42" stroke="#059669" stroke-width="2"/><polygon points="458,37 468,42 458,47" fill="#059669"/><rect x="472" y="14" width="154" height="56" rx="10" fill="#ffffff" stroke="#d1d5db"/><text x="549" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#111318">ARP Guard &amp; VPN</text><text x="549" y="55" text-anchor="middle" font-size="9.5" fill="#6b7280">Tamper-Evident Bind</text></svg>',
+          tabs: [
+            {
+              label: 'Build Module',
+              note: 'Build kernel module + daemon (Linux 5.15+):',
+              code: 'git clone https://github.com/amosdavis/addrchain.git\ncd addrchain && make\nsudo insmod addrchain.ko'
+            },
+            {
+              label: 'Claim Address',
+              note: 'Claim an address:',
+              code: 'addrctl claim 192.168.1.100\naddrctl claim fe80::1\naddrctl status'
+            }
+          ]
+        },
+        'pool-go': {
+          title: 'pool-go',
+          badges: [
+            { text: 'Go Library', cls: 'badge-cobalt' },
+            { text: 'Go', cls: 'badge-stone' }
+          ],
+          desc: 'Go client library for the POOL protocol — idiomatic net.Conn and net.Listener API, ioctl wrapper for /dev/pool, multi-channel I/O, and session telemetry.',
+          repoUrl: 'https://github.com/amosdavis/pool-go',
+          diagram: '<svg viewBox="0 0 640 84"><rect x="16" y="14" width="174" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd"/><text x="103" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Go App (net.Conn)</text><text x="103" y="55" text-anchor="middle" font-size="9.5" fill="#4b5563">pool.Listen / pool.Dial</text><path d="M194 42 L236 42" stroke="#2563eb" stroke-width="2"/><polygon points="234,37 244,42 234,47" fill="#2563eb"/><rect x="248" y="14" width="164" height="56" rx="10" fill="#ffffff" stroke="#d1d5db"/><text x="330" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#111318">ioctl Wrapper</text><text x="330" y="55" text-anchor="middle" font-size="9.5" fill="#6b7280">Multi-channel I/O</text><path d="M416 42 L458 42" stroke="#2563eb" stroke-width="2"/><polygon points="456,37 466,42 456,47" fill="#2563eb"/><rect x="470" y="14" width="154" height="56" rx="10" fill="#eef2ff" stroke="#818cf8"/><text x="547" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">/dev/pool</text><text x="547" y="55" text-anchor="middle" font-size="9.5" fill="#4338ca">Kernel Session</text></svg>',
+          tabs: [
+            {
+              label: 'Install',
+              note: 'Requires pool.ko loaded and /dev/pool accessible:',
+              code: 'go get github.com/amosdavis/pool-go'
+            },
+            {
+              label: 'Echo Server',
+              note: 'Echo server example:',
+              code: 'ln, _ := pool.Listen("pool", ":9253")\nconn, _ := ln.Accept()\nio.Copy(conn, conn) // echo back'
+            },
+            {
+              label: 'Client',
+              note: 'Client example:',
+              code: 'conn, _ := pool.Dial("pool", "10.0.0.1:9253")\nconn.Write([]byte("hello POOL"))\nn, _ := conn.Read(buf)'
+            }
+          ]
+        },
+        'go-json-library': {
+          title: 'go-json-library',
+          badges: [
+            { text: 'Go', cls: 'badge-cobalt' },
+            { text: 'RFC 8259', cls: 'badge-stone' }
+          ],
+          desc: 'Native Go JSON parser library implemented according to the RFC 8259 specification.',
+          repoUrl: 'https://github.com/amosdavis/go-json-library',
+          diagram: '<svg viewBox="0 0 640 76"><rect x="24" y="14" width="160" height="48" rx="10" fill="#ffffff" stroke="#d1d5db"/><text x="104" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#111318">UTF-8 JSON Input</text><path d="M188 38 L234 38" stroke="#2563eb" stroke-width="2"/><polygon points="232,33 242,38 232,43" fill="#2563eb"/><rect x="246" y="14" width="164" height="48" rx="10" fill="#eff6ff" stroke="#93c5fd"/><text x="328" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">RFC 8259 Lexer &amp; Parser</text><path d="M414 38 L460 38" stroke="#2563eb" stroke-width="2"/><polygon points="458,33 468,38 458,43" fill="#2563eb"/><rect x="472" y="14" width="144" height="48" rx="10" fill="#ffffff" stroke="#d1d5db"/><text x="544" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#111318">Native Go Values</text></svg>',
+          tabs: [
+            {
+              label: 'Install',
+              note: 'Install with Go modules:',
+              code: 'go get github.com/amosdavis/go-json-library'
+            }
+          ]
+        },
+        'public-mining-golang': {
+          title: 'public-mining-golang',
+          badges: [
+            { text: 'Go', cls: 'badge-cobalt' },
+            { text: 'Docker / MVC', cls: 'badge-stone' }
+          ],
+          desc: 'Cryptocurrency mining pool in Go with clean MVC architecture supporting both Scrypt and SHA256 mining protocols.',
+          repoUrl: 'https://github.com/amosdavis/public-mining-golang',
+          diagram: '<svg viewBox="0 0 640 76"><rect x="20" y="14" width="164" height="48" rx="10" fill="#ffffff" stroke="#d1d5db"/><text x="102" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#111318">Miners (Scrypt / SHA256)</text><path d="M188 38 L230 38" stroke="#d97706" stroke-width="2"/><polygon points="228,33 238,38 228,43" fill="#d97706"/><rect x="242" y="14" width="168" height="48" rx="10" fill="#fffbeb" stroke="#fcd34d"/><text x="326" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Go MVC Pool Server</text><path d="M414 38 L456 38" stroke="#d97706" stroke-width="2"/><polygon points="454,33 464,38 454,43" fill="#d97706"/><rect x="468" y="14" width="152" height="48" rx="10" fill="#ffffff" stroke="#d1d5db"/><text x="544" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#111318">MySQL 8.0+ Ledger</text></svg>',
+          tabs: [
+            {
+              label: 'Docker',
+              note: 'Using Docker (recommended):',
+              code: 'git clone https://github.com/amosdavis/public-mining-golang.git\ncd public-mining-golang\ncp .env.example .env   # edit with your settings\ndocker-compose up -d'
+            },
+            {
+              label: 'Manual Build',
+              note: 'Manual install (requires Go 1.22+, MySQL 8.0+):',
+              code: 'go mod tidy && go build -o poolserver ./cmd/poolserver\ncp configs/config.json.example configs/config.json\n./poolserver'
+            }
+          ]
+        },
+        'gridspot_litecoin_mining': {
+          title: 'gridspot_litecoin_mining',
+          badges: [
+            { text: 'Shell', cls: 'badge-emerald' },
+            { text: 'Automation', cls: 'badge-stone' }
+          ],
+          desc: 'Automated Litecoin mining setup scripts for Gridspot computing instances.',
+          repoUrl: 'https://github.com/amosdavis/gridspot_litecoin_mining',
+          diagram: '<svg viewBox="0 0 640 76"><rect x="24" y="14" width="170" height="48" rx="10" fill="#ffffff" stroke="#d1d5db"/><text x="109" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#111318">get_gridspot.py (API)</text><path d="M198 38 L244 38" stroke="#059669" stroke-width="2"/><polygon points="242,33 252,38 242,43" fill="#059669"/><rect x="256" y="14" width="174" height="48" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/><text x="343" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">gridspot_configure.sh</text><path d="M434 38 L480 38" stroke="#059669" stroke-width="2"/><polygon points="478,33 488,38 478,43" fill="#059669"/><rect x="492" y="14" width="124" height="48" rx="10" fill="#ffffff" stroke="#d1d5db"/><text x="554" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#111318">litecoind Node</text></svg>',
+          tabs: [
+            {
+              label: 'Setup',
+              note: 'Configure Gridspot API key and litecoind credentials:',
+              code: 'git clone https://github.com/amosdavis/gridspot_litecoin_mining.git\ncd gridspot_litecoin_mining\n# Add your Gridspot API key to get_gridspot.py\n# Add your litecoind credentials to gridspot_configure.sh\n./gridspot_configure.sh'
+            }
+          ]
         }
-      });
+      };
 
-      // 3. Expand / Collapse All Quick Starts
-      var toggleAllBtn = document.getElementById('toggleAllQuickstarts');
-      var quickstartDetails = Array.prototype.slice.call(document.querySelectorAll('.quickstart-details'));
+      var modal = document.getElementById('projectModal');
+      var modalTitle = document.getElementById('modalTitle');
+      var modalBadges = document.getElementById('modalBadges');
+      var modalDesc = document.getElementById('modalDesc');
+      var modalDiagram = document.getElementById('modalDiagram');
+      var modalTabs = document.getElementById('modalTabs');
+      var modalCodeContainer = document.getElementById('modalCodeContainer');
+      var modalStats = document.getElementById('modalStats');
+      var modalRepoLink = document.getElementById('modalRepoLink');
+      var modalExtraLink = document.getElementById('modalExtraLink');
+      var modalCloseBtn = document.getElementById('modalCloseBtn');
+      var cachedReposByName = {};
 
-      function syncToggleAllLabel() {
-        var allOpen = quickstartDetails.length > 0 && quickstartDetails.every(function (d) { return d.open; });
-        toggleAllBtn.textContent = allOpen ? 'Collapse All Quick Starts' : 'Expand All Quick Starts';
-      }
-
-      toggleAllBtn.addEventListener('click', function () {
-        var allOpen = quickstartDetails.every(function (d) { return d.open; });
-        quickstartDetails.forEach(function (d) {
-          d.open = !allOpen;
-        });
-        syncToggleAllLabel();
-      });
-
-      quickstartDetails.forEach(function (d) {
-        d.addEventListener('toggle', syncToggleAllLabel);
-      });
-
-      // 4. Tabbed Quick Start Terminals
-      document.querySelectorAll('[data-tabs]').forEach(function (panel) {
-        var tabs = panel.querySelectorAll('.term-tab');
-        var panes = panel.querySelectorAll('.term-pane');
-
-        tabs.forEach(function (tab) {
-          tab.addEventListener('click', function () {
-            var target = tab.getAttribute('data-tab-target');
-            tabs.forEach(function (t) { t.classList.remove('active'); });
-            tab.classList.add('active');
-
-            panes.forEach(function (pane) {
-              var isAll = target === 'all';
-              var match = pane.getAttribute('data-tab-pane') === target;
-              pane.classList.toggle('active', isAll || match);
-            });
-          });
-        });
-      });
-
-      // 5. Copy to Clipboard
       function fallbackCopy(text) {
         var ta = document.createElement('textarea');
         ta.value = text;
@@ -1868,22 +2111,17 @@ cd gridspot_litecoin_mining
         document.body.removeChild(ta);
       }
 
-      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      function attachCopyHandler(btn, textGetter) {
         btn.addEventListener('click', function () {
-          var wrap = btn.closest('.code-wrap');
-          var codeEl = wrap && wrap.querySelector('code');
-          if (!codeEl) return;
-          var text = codeEl.textContent;
-
+          var text = textGetter();
           var done = function () {
-            btn.textContent = '\u2713 Copied!';
+            btn.textContent = 'Copied!';
             btn.classList.add('copied');
             setTimeout(function () {
               btn.textContent = 'Copy';
               btn.classList.remove('copied');
-            }, 1600);
+            }, 1500);
           };
-
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(done).catch(function () {
               fallbackCopy(text);
@@ -1894,144 +2132,199 @@ cd gridspot_litecoin_mining
             done();
           }
         });
+      }
+
+      // Copy handlers for static Quick-Start Reference code cards
+      document.querySelectorAll('.code-card .copy-btn').forEach(function (btn) {
+        var card = btn.closest('.code-card');
+        var codeEl = card && card.querySelector('code');
+        if (codeEl) {
+          attachCopyHandler(btn, function () { return codeEl.textContent; });
+        }
       });
 
-      // 6. Live GitHub Telemetry (cached 15 min in sessionStorage)
+      function renderModalTab(tab) {
+        modalCodeContainer.innerHTML = '';
+        var wrap = document.createElement('div');
+        wrap.className = 'code-card';
+
+        var head = document.createElement('div');
+        head.className = 'code-card-head';
+        var noteSpan = document.createElement('span');
+        noteSpan.textContent = tab.note || tab.label;
+        var copyBtn = document.createElement('button');
+        copyBtn.className = 'copy-btn';
+        copyBtn.type = 'button';
+        copyBtn.textContent = 'Copy';
+        attachCopyHandler(copyBtn, function () { return tab.code; });
+        head.appendChild(noteSpan);
+        head.appendChild(copyBtn);
+
+        var pre = document.createElement('pre');
+        var code = document.createElement('code');
+        code.textContent = tab.code;
+        pre.appendChild(code);
+
+        wrap.appendChild(head);
+        wrap.appendChild(pre);
+        modalCodeContainer.appendChild(wrap);
+      }
+
+      function openProjectModal(repoKey) {
+        var data = PROJECT_DATA[repoKey];
+        if (!data || !modal) return;
+
+        modalTitle.textContent = data.title;
+        modalDesc.textContent = data.desc;
+        modalDiagram.innerHTML = data.diagram;
+        modalRepoLink.href = data.repoUrl;
+
+        if (data.extraUrl) {
+          modalExtraLink.href = data.extraUrl;
+          modalExtraLink.textContent = data.extraLabel || 'Open Page →';
+          modalExtraLink.style.display = 'inline-flex';
+        } else {
+          modalExtraLink.style.display = 'none';
+        }
+
+        modalBadges.innerHTML = '';
+        data.badges.forEach(function (b) {
+          var s = document.createElement('span');
+          s.className = 'pill-badge ' + b.cls;
+          s.textContent = b.text;
+          modalBadges.appendChild(s);
+        });
+
+        modalStats.innerHTML = '';
+        var gh = cachedReposByName[repoKey.toLowerCase()];
+        if (gh) {
+          var s1 = document.createElement('span');
+          s1.textContent = '\u2605 ' + (gh.stargazers_count || 0) + ' stars';
+          var s2 = document.createElement('span');
+          s2.textContent = (gh.forks_count || 0) + ' forks';
+          modalStats.appendChild(s1);
+          modalStats.appendChild(s2);
+        }
+
+        modalTabs.innerHTML = '';
+        data.tabs.forEach(function (tab, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'modal-tab' + (idx === 0 ? ' active' : '');
+          btn.textContent = tab.label;
+          btn.setAttribute('role', 'tab');
+          btn.addEventListener('click', function () {
+            modalTabs.querySelectorAll('.modal-tab').forEach(function (t) { t.classList.remove('active'); });
+            btn.classList.add('active');
+            renderModalTab(tab);
+          });
+          modalTabs.appendChild(btn);
+        });
+        renderModalTab(data.tabs[0]);
+
+        if (typeof modal.showModal === 'function') {
+          modal.showModal();
+        } else {
+          modal.setAttribute('open', 'open');
+        }
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openProjectModal(btn.getAttribute('data-open-modal'));
+        });
+      });
+
+      modalCloseBtn.addEventListener('click', function () {
+        if (typeof modal.close === 'function') modal.close();
+        else modal.removeAttribute('open');
+      });
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal && typeof modal.close === 'function') {
+          modal.close();
+        }
+      });
+
+      // 5. Live GitHub Repository Telemetry (15-min sessionStorage cache)
       var CACHE_KEY = 'amosdavis_gh_repos_v1';
       var CACHE_TTL_MS = 15 * 60 * 1000;
 
-      function formatRelativeTime(isoDate) {
-        if (!isoDate) return '';
-        var then = new Date(isoDate).getTime();
+      function formatRelDate(iso) {
+        if (!iso) return '';
+        var then = new Date(iso).getTime();
         if (isNaN(then)) return '';
-        var diffSec = Math.max(0, Math.floor((Date.now() - then) / 1000));
-        if (diffSec < 60) return 'just now';
-        var mins = Math.floor(diffSec / 60);
-        if (mins < 60) return mins + 'm ago';
-        var hours = Math.floor(mins / 60);
-        if (hours < 24) return hours + 'h ago';
-        var days = Math.floor(hours / 24);
+        var days = Math.floor((Date.now() - then) / 86400000);
+        if (days <= 0) return 'today';
         if (days < 30) return days + 'd ago';
         var months = Math.floor(days / 30);
         if (months < 12) return months + 'mo ago';
-        var years = Math.floor(months / 12);
-        return years + 'y ago';
+        return Math.floor(months / 12) + 'y ago';
       }
 
-      function applyGitHubData(repos) {
-        if (!Array.isArray(repos) || repos.length === 0) return;
-
-        var byName = {};
+      function applyGitHubStats(repos) {
+        if (!Array.isArray(repos) || !repos.length) return;
         var totalStars = 0;
-        var latestPush = null;
 
         repos.forEach(function (repo) {
           if (!repo || !repo.name) return;
-          byName[repo.name.toLowerCase()] = repo;
+          cachedReposByName[repo.name.toLowerCase()] = repo;
           totalStars += (repo.stargazers_count || 0);
-          if (repo.pushed_at) {
-            var pushedTime = new Date(repo.pushed_at).getTime();
-            if (!isNaN(pushedTime) && (!latestPush || pushedTime > latestPush.time)) {
-              latestPush = { time: pushedTime, iso: repo.pushed_at };
-            }
-          }
         });
 
         var statRepos = document.getElementById('statRepos');
         var statStars = document.getElementById('statStars');
-        var statLatest = document.getElementById('statLatest');
+        if (statRepos) statRepos.textContent = String(repos.length);
+        if (statStars) statStars.textContent = '\u2605 ' + totalStars;
 
-        if (statRepos) {
-          statRepos.innerHTML = '<span class="accent">' + repos.length + '</span> public';
-        }
-        if (statStars) {
-          statStars.innerHTML = '<span class="accent">\u2605 ' + totalStars + '</span> total';
-        }
-        if (statLatest && latestPush) {
-          statLatest.innerHTML = '<span class="accent">' + formatRelativeTime(latestPush.iso) + '</span>';
-        }
-
-        Object.keys(byName).forEach(function (key) {
-          var repo = byName[key];
-          var rel = formatRelativeTime(repo.pushed_at);
-
-          // Repo list badges
-          document.querySelectorAll('[data-stars]').forEach(function (el) {
-            if ((el.getAttribute('data-stars') || '').toLowerCase() === key) {
-              el.textContent = '\u2605 ' + (repo.stargazers_count || 0);
-              el.title = 'GitHub stars';
-              el.classList.remove('hidden-metric');
-            }
-          });
-
-          document.querySelectorAll('[data-forks]').forEach(function (el) {
-            if ((el.getAttribute('data-forks') || '').toLowerCase() === key) {
-              el.textContent = '\u2442 ' + (repo.forks_count || 0);
-              el.title = 'GitHub forks';
-              el.classList.remove('hidden-metric');
-            }
-          });
-
-          document.querySelectorAll('[data-updated]').forEach(function (el) {
-            if ((el.getAttribute('data-updated') || '').toLowerCase() === key && rel) {
-              el.textContent = 'Updated ' + rel;
-              el.title = 'Last pushed ' + repo.pushed_at;
-              el.classList.remove('hidden-metric');
-            }
-          });
-
-          document.querySelectorAll('[data-repo-lang]').forEach(function (el) {
-            if ((el.getAttribute('data-repo-lang') || '').toLowerCase() === key && repo.language && !el.textContent.trim()) {
-              el.textContent = repo.language;
-            }
-          });
-
-          // Featured cards meta row
-          document.querySelectorAll('[data-card-meta]').forEach(function (el) {
-            if ((el.getAttribute('data-card-meta') || '').toLowerCase() === key) {
-              el.innerHTML = '<span>\u2605 ' + (repo.stargazers_count || 0) + '</span>' +
-                             '<span>\u2442 ' + (repo.forks_count || 0) + '</span>' +
-                             (rel ? '<span>Updated ' + rel + '</span>' : '');
-              el.classList.remove('is-empty');
-            }
-          });
+        document.querySelectorAll('[data-card-stats]').forEach(function (container) {
+          var key = (container.getAttribute('data-card-stats') || '').toLowerCase();
+          var repo = cachedReposByName[key];
+          if (!repo) return;
+          container.innerHTML = '';
+          var starSpan = document.createElement('span');
+          starSpan.textContent = '\u2605 ' + (repo.stargazers_count || 0);
+          container.appendChild(starSpan);
+          var rel = formatRelDate(repo.pushed_at);
+          if (rel) {
+            var updSpan = document.createElement('span');
+            updSpan.textContent = rel;
+            container.appendChild(updSpan);
+          }
         });
       }
 
-      function loadGitHubTelemetry() {
+      function loadGitHubStats() {
         try {
-          var cachedRaw = sessionStorage.getItem(CACHE_KEY);
-          if (cachedRaw) {
-            var cached = JSON.parse(cachedRaw);
-            if (cached && cached.ts && (Date.now() - cached.ts) < CACHE_TTL_MS && Array.isArray(cached.data)) {
-              applyGitHubData(cached.data);
+          var raw = sessionStorage.getItem(CACHE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.ts && (Date.now() - parsed.ts) < CACHE_TTL_MS && Array.isArray(parsed.data)) {
+              applyGitHubStats(parsed.data);
               return;
             }
           }
         } catch (e) {}
 
         if (typeof fetch !== 'function') return;
-
         fetch('https://api.github.com/users/amosdavis/repos?per_page=100', {
           headers: { 'Accept': 'application/vnd.github+json' }
         })
-          .then(function (res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.json();
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
           })
           .then(function (data) {
             if (!Array.isArray(data)) return;
             try {
               sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data }));
             } catch (e) {}
-            applyGitHubData(data);
+            applyGitHubStats(data);
           })
-          .catch(function () {
-            // Gracefully degrade when offline or rate-limited
-          });
+          .catch(function () {});
       }
 
-      loadGitHubTelemetry();
+      loadGitHubStats();
     })();
   </script>
 </body>

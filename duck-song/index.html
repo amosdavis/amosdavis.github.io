@@ -4,20 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Duck Song - Got Any Grapes?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-deep: #0a0e17;
-            --bg-panel: rgba(17, 24, 39, 0.82);
-            --bg-hud: rgba(15, 23, 42, 0.72);
-            --border-subtle: rgba(148, 163, 184, 0.2);
-            --border-gold: rgba(255, 215, 0, 0.45);
-            --gold: #FFD700;
-            --grape: #a855f7;
-            --cyan: #38bdf8;
-            --text: #e2e8f0;
-            --text-muted: #94a3b8;
-            --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            --mono: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
+            --bg-alabaster: #faf8f5;
+            --bg-sky-tint: #eff6ff;
+            --bg-panel: rgba(255, 255, 255, 0.90);
+            --bg-hud: rgba(255, 255, 255, 0.84);
+            --bg-subtle: #f2efe9;
+            --ink: #111318;
+            --ink-secondary: #4a505c;
+            --ink-tertiary: #7c828f;
+            --border-hairline: rgba(17, 19, 24, 0.09);
+            --border-strong: rgba(17, 19, 24, 0.16);
+            --cobalt: #2563eb;
+            --grape: #7e22ce;
+            --gold: #f59e0b;
+            --gold-bright: #facc15;
+            --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --serif: 'Instrument Serif', Georgia, serif;
+            --mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
         }
         * {
             margin: 0;
@@ -30,16 +38,16 @@
             align-items: center;
             height: 100vh;
             height: 100dvh; /* dynamic viewport height for mobile */
-            background-color: var(--bg-deep);
+            background-color: var(--bg-alabaster);
             background-image:
-                radial-gradient(ellipse 70% 50% at 20% 0%, rgba(168, 85, 247, 0.16), transparent 60%),
-                radial-gradient(ellipse 60% 50% at 85% 10%, rgba(255, 215, 0, 0.10), transparent 55%),
-                radial-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 24px 24px;
-            color: var(--text);
+                radial-gradient(ellipse 80% 60% at 15% 0%, rgba(37, 99, 235, 0.08), transparent 60%),
+                radial-gradient(ellipse 70% 55% at 88% 12%, rgba(250, 204, 21, 0.14), transparent 55%),
+                linear-gradient(180deg, var(--bg-alabaster) 0%, var(--bg-sky-tint) 100%);
+            color: var(--ink);
             font-family: var(--sans);
             overflow: hidden;
             width: 100%;
+            -webkit-font-smoothing: antialiased;
         }
         #homeLink {
             position: fixed;
@@ -49,25 +57,24 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 7px 13px;
+            padding: 7px 14px;
             border-radius: 999px;
             background: var(--bg-hud);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--border-subtle);
-            color: var(--text);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-hairline);
+            color: var(--ink);
             text-decoration: none;
-            font-family: var(--mono);
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.01em;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            font-family: var(--sans);
+            font-size: 12.5px;
+            font-weight: 700;
+            box-shadow: 0 6px 22px -6px rgba(17, 19, 24, 0.12);
             transition: border-color 0.15s, color 0.15s, transform 0.15s, background-color 0.15s;
         }
         #homeLink:hover {
-            color: var(--gold);
-            border-color: var(--border-gold);
-            background: rgba(15, 23, 42, 0.92);
+            color: var(--cobalt);
+            border-color: rgba(37, 99, 235, 0.28);
+            background: #ffffff;
             transform: translateY(-1px);
         }
         #gameContainer {
@@ -83,9 +90,9 @@
         }
         /* Make canvas fit within viewport */
         #gameCanvas {
-            border: 2px solid var(--border-gold);
-            border-radius: 12px;
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), 0 0 32px rgba(255, 215, 0, 0.18);
+            border: 1px solid rgba(17, 19, 24, 0.12);
+            border-radius: 16px;
+            box-shadow: 0 22px 50px -16px rgba(17, 19, 24, 0.22), 0 4px 12px rgba(17, 19, 24, 0.06);
             display: block;
             touch-action: none; /* prevent browser gestures interfering with game touches */
         }
@@ -120,56 +127,56 @@
                 margin: 0;
                 padding: 6px 14px;
                 font-size: 13px;
-                background: rgba(10, 14, 23, 0.72);
+                background: rgba(255, 255, 255, 0.88);
             }
         }
         #ui {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 10px;
             margin-bottom: 10px;
-            color: var(--text);
-            font-size: 15px;
+            color: var(--ink);
+            font-size: 14px;
             background: var(--bg-hud);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--border-subtle);
-            padding: 7px 14px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-hairline);
+            padding: 6px 12px;
             border-radius: 999px;
             flex-wrap: wrap;
             justify-content: center;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 10px 28px -10px rgba(17, 19, 24, 0.12);
         }
         #ui > span {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 4px 11px;
+            padding: 4px 12px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: var(--bg-subtle);
             font-family: var(--mono);
-            font-size: 13px;
-            color: var(--text-muted);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--ink-secondary);
         }
         #grapeCount {
-            color: #c084fc;
+            color: var(--grape);
             font-weight: 700;
         }
         #levelNum {
-            color: var(--gold);
+            color: var(--cobalt);
             font-weight: 700;
         }
         #instructions {
-            color: var(--text-muted);
+            color: var(--ink-secondary);
             margin-top: 10px;
             text-align: center;
-            font-size: 13px;
+            font-size: 12.5px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 10px;
         }
         #instructions .ctrl-item {
             display: inline-flex;
@@ -178,51 +185,58 @@
         }
         #instructions kbd {
             display: inline-block;
-            padding: 2px 6px;
+            padding: 2px 7px;
             font-family: var(--mono);
             font-size: 11px;
             font-weight: 600;
-            color: var(--text);
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(148, 163, 184, 0.3);
+            color: var(--ink);
+            background: #ffffff;
+            border: 1px solid var(--border-strong);
             border-bottom-width: 2px;
-            border-radius: 5px;
+            border-radius: 6px;
+            box-shadow: 0 1px 2px rgba(17, 19, 24, 0.06);
         }
         #title {
-            color: var(--gold);
-            font-size: 24px;
-            font-weight: 800;
+            color: var(--ink);
+            font-family: var(--serif);
+            font-size: 30px;
+            font-weight: 400;
             letter-spacing: -0.02em;
-            margin-bottom: 8px;
-            padding: 0 88px;
-            text-shadow: 0 2px 14px rgba(255, 215, 0, 0.28);
+            margin-bottom: 6px;
+            padding: 0 110px;
             text-align: center;
+            line-height: 1.1;
         }
         #musicBtn, #fullscreenBtn {
-            background: linear-gradient(135deg, #FFD700, #f59e0b);
-            color: #111827;
+            background: linear-gradient(135deg, #fde047, #f59e0b);
+            color: var(--ink);
             font-weight: 700;
-            border: none;
+            border: 1px solid rgba(217, 119, 6, 0.25);
             padding: 6px 14px;
             border-radius: 999px;
             cursor: pointer;
-            font-family: var(--mono);
+            font-family: var(--sans);
             font-size: 12px;
             transition: transform 0.12s, filter 0.15s;
         }
         #musicBtn:hover, #fullscreenBtn:hover {
             transform: translateY(-1px);
-            filter: brightness(1.06);
+            filter: brightness(1.04);
         }
         #fullscreenBtn {
-            background: linear-gradient(135deg, #10b981, #059669);
+            background: var(--ink);
+            border-color: var(--ink);
             color: #ffffff;
+        }
+        #fullscreenBtn:hover {
+            background: var(--cobalt);
+            border-color: var(--cobalt);
         }
         /* Fullscreen styles */
         #gameContainer:fullscreen, #gameContainer:-webkit-full-screen {
             max-width: none;
             padding: 0;
-            background: linear-gradient(135deg, #0a0e17 0%, #111827 100%);
+            background: linear-gradient(180deg, var(--bg-alabaster) 0%, var(--bg-sky-tint) 100%);
         }
         #gameContainer:fullscreen #gameCanvas, #gameContainer:-webkit-full-screen #gameCanvas {
             max-width: 100vw;
@@ -254,51 +268,54 @@
             align-items: center;
             justify-content: center;
             background: var(--bg-panel);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--border-gold);
-            color: var(--text);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            outline: 1px solid var(--border-hairline);
+            color: var(--ink);
             padding: 36px 32px;
-            border-radius: 18px;
+            border-radius: 24px;
             text-align: center;
-            width: min(90%, 560px);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 36px rgba(168, 85, 247, 0.22);
+            width: min(90%, 540px);
+            box-shadow: 0 28px 70px -16px rgba(17, 19, 24, 0.24), 0 4px 12px rgba(17, 19, 24, 0.06);
         }
         .screen-btn {
-            background: linear-gradient(135deg, #FFD700, #f59e0b);
-            color: #111827;
+            background: linear-gradient(135deg, #fde047, #f59e0b);
+            color: var(--ink);
             font-weight: 800;
-            border: none;
-            padding: 13px 28px;
+            border: 1px solid rgba(217, 119, 6, 0.25);
+            padding: 13px 30px;
             border-radius: 999px;
             cursor: pointer;
             font-family: var(--sans);
-            font-size: 17px;
+            font-size: 16px;
             margin-top: 18px;
-            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+            box-shadow: 0 10px 24px -8px rgba(245, 158, 11, 0.45);
             transition: transform 0.12s, filter 0.15s;
         }
         .screen-btn:hover {
             transform: translateY(-2px);
-            filter: brightness(1.06);
+            filter: brightness(1.04);
         }
         .level-btn {
-            background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(56, 189, 248, 0.22));
-            border: 1px solid var(--border-gold);
-            padding: 13px;
-            border-radius: 10px;
+            background: #ffffff;
+            border: 1px solid var(--border-strong);
+            padding: 12px;
+            border-radius: 12px;
             cursor: pointer;
             font-family: var(--mono);
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
-            color: #ffffff;
-            transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            color: var(--ink);
+            transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s, border-color 0.15s;
+            box-shadow: 0 2px 6px rgba(17, 19, 24, 0.05);
         }
         .level-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(255, 215, 0, 0.35);
-            background: linear-gradient(135deg, rgba(168, 85, 247, 0.55), rgba(255, 215, 0, 0.32));
+            background: var(--cobalt);
+            border-color: var(--cobalt);
+            color: #ffffff;
+            box-shadow: 0 10px 20px -8px rgba(37, 99, 235, 0.45);
         }
         .hidden { display: none !important; }
 
@@ -316,23 +333,24 @@
             width: 60px;
             height: 60px;
             border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.75);
-            background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(8px);
-            color: white;
+            border: 1px solid rgba(17, 19, 24, 0.18);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            color: var(--ink);
             font-size: 24px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             user-select: none;
+            box-shadow: 0 8px 20px rgba(17, 19, 24, 0.18);
             transition: transform 0.1s, background 0.2s;
             font-weight: bold;
             touch-action: manipulation;
         }
         .mobile-btn:active {
             transform: scale(0.9);
-            background: rgba(255, 215, 0, 0.8);
+            background: rgba(250, 204, 21, 0.9);
         }
         .mobile-btn.disabled {
             opacity: 0.3;
@@ -346,11 +364,11 @@
 
         /* Responsive tweaks */
         @media (max-width: 600px) {
-            #title { font-size: 19px; padding: 0; }
-            #ui { font-size: 13px; gap: 8px; padding: 6px 10px; }
+            #title { font-size: 22px; padding: 0; }
+            #ui { font-size: 12.5px; gap: 6px; padding: 5px 10px; }
             #instructions { font-size: 12px; }
-            .screen-btn { font-size: 16px; padding: 11px 22px; }
-            #startScreen, #winScreen, #levelSelector { padding: 20px; }
+            .screen-btn { font-size: 15px; padding: 11px 22px; }
+            #startScreen, #winScreen, #levelSelector { padding: 22px; }
             #musicBtn { font-size: 11px; padding: 5px 10px; }
             #startScreen h1, #winScreen h1 { font-size: 28px !important; }
             #startScreen p, #winScreen p { font-size: 14px !important; }
@@ -359,7 +377,7 @@
 </head>
 <body>
     <div id="gameContainer">
-        <a id="homeLink" href="/">&larr; Home</a>
+        <a id="homeLink" href="/">&larr; Amos Davis</a>
         <div id="title">The Duck Song Game &mdash; Got Any Grapes?</div>
         <div id="ui">
             <span>Grapes <span id="grapeCount">0</span></span>
@@ -382,21 +400,21 @@
         </div>
 
         <div id="startScreen">
-            <h1 style="color: #FFD700; font-size: 34px; letter-spacing: -0.02em;">The Duck Song Game</h1>
-            <p style="margin: 16px 0; font-size: 17px; color: #e2e8f0; line-height: 1.5;">Help the duck collect grapes!<br>Collect all grapes &amp; reach the end of each level.</p>
-            <p style="color: #94a3b8; font-size: 14px; line-height: 1.55;">Desktop: Arrow Keys / WASD + Space<br>Mobile: Tilt to move, Tap to jump!<br><span style="font-size: 12px;">(Or tap left/right sides to move)</span></p>
+            <h1 style="font-family: var(--serif); color: #111318; font-size: 40px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.08;">The Duck Song Game</h1>
+            <p style="margin: 14px 0; font-size: 16px; color: #4a505c; line-height: 1.55;">Help the duck collect grapes!<br>Collect all grapes &amp; reach the end of each level.</p>
+            <p style="color: #7c828f; font-size: 13.5px; line-height: 1.55;">Desktop: Arrow Keys / WASD + Space<br>Mobile: Tilt to move, Tap to jump!<br><span style="font-size: 12px;">(Or tap left/right sides to move)</span></p>
             <div style="margin: 15px 0; width: 100%;">
-                <label style="color: #94a3b8; font-size: 13px;">Tilt Sensitivity: <span id="sensitivityValue" style="color: #FFD700; font-weight: 600;">50</span>%</label>
+                <label style="color: #4a505c; font-size: 13px; font-weight: 600;">Tilt Sensitivity: <span id="sensitivityValue" style="color: #2563eb; font-weight: 700;">50</span>%</label>
                 <input type="range" id="tiltSensitivity" min="10" max="100" value="50"
-                    style="width: 80%; margin-top: 8px; cursor: pointer; accent-color: #FFD700;">
+                    style="width: 80%; margin-top: 8px; cursor: pointer; accent-color: #2563eb;">
             </div>
             <button class="screen-btn" onclick="showLevelSelector()">Start Game!</button>
         </div>
 
         <div id="levelSelector" class="hidden">
-            <h1 style="color: #FFD700; font-size: 34px; letter-spacing: -0.02em;">Level Select</h1>
-            <p style="margin: 14px 0; font-size: 15px; color: #94a3b8;">Choose your starting level</p>
-            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; max-width: 600px; margin: 18px auto;">
+            <h1 style="font-family: var(--serif); color: #111318; font-size: 38px; font-weight: 400; letter-spacing: -0.02em;">Level Select</h1>
+            <p style="margin: 10px 0 14px; font-size: 15px; color: #4a505c;">Choose your starting level</p>
+            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; max-width: 600px; margin: 14px auto;">
                 <button class="level-btn" onclick="startGameFromLevel(1)">1</button>
                 <button class="level-btn" onclick="startGameFromLevel(2)">2</button>
                 <button class="level-btn" onclick="startGameFromLevel(3)">3</button>
@@ -413,13 +431,13 @@
                 <button class="level-btn" onclick="startGameFromLevel(14)">14</button>
                 <button class="level-btn" onclick="startGameFromLevel(15)">15</button>
             </div>
-            <button class="screen-btn" onclick="hideLevelSelector()" style="margin-top: 15px;">Back</button>
+            <button class="screen-btn" onclick="hideLevelSelector()" style="margin-top: 15px; background: #111318; color: #ffffff; border-color: #111318; box-shadow: none;">Back</button>
         </div>
 
         <div id="winScreen" class="hidden">
-            <h1 style="color: #FFD700; font-size: 34px; letter-spacing: -0.02em;">You Win!</h1>
-            <p style="margin: 16px 0; font-size: 17px; color: #e2e8f0;">The duck finally got all the grapes!</p>
-            <p style="color: #c084fc; font-weight: 600;">Total grapes collected: <span id="totalGrapes">0</span></p>
+            <h1 style="font-family: var(--serif); color: #111318; font-size: 40px; font-weight: 400; letter-spacing: -0.02em;">You Win!</h1>
+            <p style="margin: 14px 0; font-size: 16px; color: #4a505c;">The duck finally got all the grapes!</p>
+            <p style="color: #7e22ce; font-weight: 700;">Total grapes collected: <span id="totalGrapes">0</span></p>
             <button class="screen-btn" onclick="startGame()">Play Again</button>
         </div>
     </div>
